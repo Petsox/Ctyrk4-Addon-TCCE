@@ -1,0 +1,170 @@
+/*
+ * Builds the addon with only some of its trains, to send to people who make skins:
+ *
+ *     gradlew build -Ptrain=LOCO_CD843
+ *     gradlew build "-Ptrain=LOCO_CD471,PASSENGER_CD471"
+ *     gradlew listTrains
+ *
+ * The entries of all other trains are cut out of the copied sources before they are compiled, along with their
+ * entities, models and textures. Files in src are never touched. Without -Ptrain nothing here has any effect.
+ */
+
+def pkg = 'cz/ctyrkaten/train/'
+def trainsFile = pkg + 'common/library/Ctyrk4EnumTrains.java'
+def rendersFile = pkg + 'client/render/Ctyrk4RenderEnum.java'
+def soundsFile = pkg + 'common/library/Ctyrk4EnumSounds.java'
+def entitiesDir = pkg + 'common/entity/rollingStock'
+def modelsDir = pkg + 'client/render/models'
+def assets = 'assets/tc_4ka_addon/'
+
+/** Index of the bracket closing the one at the given index. */
+def closingBracket = { String text, int open ->
+    int depth = 0
+    boolean quoted = false
+    for (int i = open; i < text.length(); i++) {
+        char c = text.charAt(i)
+        if (c == '"' as char) quoted = !quoted
+        if (quoted) continue
+        if (c == '(' as char) depth++
+        if (c == ')' as char && --depth == 0) return i
+    }
+    throw new GradleException('Unbalanced brackets in an enum')
+}
+
+/** Entries of an enum by name, in order. Commented out ones do not count. */
+def readEntries = { String source ->
+    def entries = new LinkedHashMap<String, String>()
+    def matcher = source =~ /(?m)^ {4}(\w+)\((?!.*\{\s*$)/
+    int from = source.indexOf('{', source.indexOf('public enum'))
+    while (matcher.find(from)) {
+        int end = closingBracket(source, matcher.end(1))
+        entries[matcher.group(1)] = source.substring(matcher.start(), end + 1)
+        from = end
+    }
+    return entries
+}
+
+/** Cuts out the entries the condition does not hold for. */
+def keepEntries = { File file, Closure condition ->
+    String source = file.getText('UTF-8')
+    readEntries(source).each { name, entry ->
+        if (!condition(name, entry)) source = source.replaceFirst(/(?m)${java.util.regex.Pattern.quote(entry)},?[ \t]*\r?\n/, '')
+    }
+    file.setText(source, 'UTF-8')
+    return source
+}
+
+def strings = { String text -> (text =~ /"([^"]*)"/).collect { it[1] } }
+def arguments = { String entry, String call ->
+    int start = entry.indexOf('.' + call + '(')
+    start < 0 ? [] : strings(entry.substring(start, closingBracket(entry, start + call.length() + 1)))
+}
+
+def sourceDir = file('src/main/java')
+def allTrains = readEntries(new File(sourceDir, trainsFile).getText('UTF-8'))
+
+task listTrains {
+    description = 'Prints the names that can be used with -Ptrain.'
+    doLast {
+        allTrains.each { name, entry -> println name.padRight(28) + arguments(entry, 'item')[1] }
+    }
+}
+
+if (!project.hasProperty('train')) return
+
+/** The full name, or any part of it that fits a single train. */
+def findTrain = { String wanted ->
+    String upper = wanted.trim().toUpperCase(Locale.ROOT)
+    if (allTrains.containsKey(upper)) return upper
+    def matches = allTrains.keySet().findAll { upper && it.contains(upper) }
+    if (matches.size() == 1) return matches.first()
+    throw new GradleException(matches.isEmpty()
+            ? "No train '${wanted}', see gradlew listTrains"
+            : "'${wanted}' could be any of ${matches.join(', ')}")
+}
+def selected = project.property('train').toString().split(',').collect(findTrain).unique()
+
+archivesBaseName += '-' + selected.join('+')
+logger.lifecycle('Building only ' + selected.join(', '))
+
+/** Names of all files of a folder that any of the given texts mentions, followed through those files themselves. */
+def findUsed = { File folder, String text ->
+    def files = [:]
+    folder.eachFileRecurse { if (it.name.endsWith('.java')) files[it.name - '.java'] = it }
+    def used = new LinkedHashMap<String, File>()
+    def texts = [text]
+    while (texts) {
+        def words = (texts.pop() =~ /\w+/).collect { it } as Set
+        files.each { name, file ->
+            if (words.contains(name) && !used.containsKey(name)) {
+                used[name] = file
+                texts << file.getText('UTF-8')
+            }
+        }
+    }
+    return used
+}
+
+def selectedTrains = allTrains.subMap(selected).values().join('\n')
+def selectedRenders = readEntries(new File(sourceDir, rendersFile).getText('UTF-8')).subMap(selected)
+def usedEntities = findUsed(new File(sourceDir, entitiesDir), selectedTrains)
+def usedModels = findUsed(new File(sourceDir, modelsDir), selectedRenders.values().join('\n'))
+
+// --- sources
+
+sourceMainJava {
+    inputs.property 'train', selected.join(',')
+    doLast {
+        File copied = file("$buildDir/sources/java")
+        keepEntries(new File(copied, trainsFile)) { name, entry -> selected.contains(name) }
+        keepEntries(new File(copied, rendersFile)) { name, entry -> selected.contains(name) }
+        keepEntries(new File(copied, soundsFile)) { name, entry ->
+            def entity = (entry =~ /(\w+)\.class/)
+            !entity.find() || usedEntities.containsKey(entity.group(1))
+        }
+        [(entitiesDir): usedEntities, (modelsDir): usedModels].each { folder, used ->
+            fileTree(new File(copied, folder)).each { if (!used.containsKey(it.name - '.java')) it.delete() }
+        }
+        // javac does not accept a wildcard import of a package without classes
+        File renders = new File(copied, rendersFile)
+        renders.setText(renders.getText('UTF-8').replaceAll(/import ([\w.]+)\.\*;\r?\n/) { line, name ->
+            File folder = new File(copied, name.replace('.', '/'))
+            !name.startsWith('cz.') || folder.listFiles()?.any { it.file } ? line : ''
+        }, 'UTF-8')
+    }
+}
+
+// --- textures
+
+def wantedFiles = [] as Set
+selected.each { name ->
+    String train = allTrains[name]
+    def liveries = arguments(train, 'liveries') ?: ['']
+    wantedFiles << "textures/items/trains/${arguments(train, 'item')[1]}.png".toString()
+
+    String mainTexture = strings(selectedRenders[name])[0]
+    liveries.each { wantedFiles << "textures/trains/${mainTexture.replace('*', it)}.png".toString() }
+    wantedFiles.findAll { !file("src/main/resources/$assets$it").file }.each { logger.warn("Missing $it") }
+
+    // bogies and other parts the models bind by themselves, some of them have one texture for each livery
+    findUsed(new File(sourceDir, modelsDir), selectedRenders[name]).values().each { model ->
+        strings(model.getText('UTF-8')).each { text ->
+            String texture = text - 'textures/trains/'
+            if (texture.endsWith('.png') && texture != '.png') wantedFiles << "textures/trains/$texture".toString()
+            if (texture.endsWith('_')) liveries.each { wantedFiles << "textures/trains/$texture${it}.png".toString() }
+        }
+    }
+}
+def stockFolders = selected.collect { arguments(allTrains[it], 'item')[0].toLowerCase(Locale.ROOT) }
+
+processResources {
+    inputs.property 'train', selected.join(',')
+    // this kind of task leaves files of an earlier build behind
+    doFirst { delete destinationDir }
+    exclude { element ->
+        if (element.directory) return false
+        String path = element.path - assets
+        path.startsWith('textures/') && !wantedFiles.contains(path) ||
+                path.startsWith('rolling_stock/') && !stockFolders.contains(path.split('/')[1])
+    }
+}

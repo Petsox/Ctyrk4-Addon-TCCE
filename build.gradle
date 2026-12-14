@@ -76,6 +76,8 @@ processResources {
     }
 }
 
+apply from: "gradle/single-train.gradle"
+
 repositories {
 	maven {
 		name "gt"
