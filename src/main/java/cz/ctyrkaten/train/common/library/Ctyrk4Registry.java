@@ -1,34 +1,36 @@
 package cz.ctyrkaten.train.common.library;
 
-import cpw.mods.fml.common.FMLCommonHandler;
-import cpw.mods.fml.relauncher.Side;
-import cz.ctyrkaten.train.client.render.Ctyrk4RenderEnum;
-import train.common.api.TrainRecord;
-import train.common.api.TrainRenderRecord;
-import train.common.api.TrainSoundRecord;
+import cpw.mods.fml.common.registry.EntityRegistry;
+import cpw.mods.fml.common.registry.GameRegistry;
+import cz.ctyrkaten.train.common.Ctyrk4_Addon_TCCE;
+import cz.ctyrkaten.train.common.spec.TrainSpec;
+import net.minecraft.item.Item;
 import train.common.Traincraft;
+import train.common.api.TrainSoundRecord;
+import train.common.items.ItemRollingStock;
 
-public class Ctyrk4Registry {
+/** Hands the contents of the enums over to Forge and Traincraft. */
+public final class Ctyrk4Registry {
 
-    public void registerTrainRecords() {
+    private Ctyrk4Registry() {
+    }
+
+    public static void registerTrains() {
         for (Ctyrk4EnumTrains train : Ctyrk4EnumTrains.values()) {
-            TrainRecord trainRecord = TrainRecord.makeEntry(train.getTrainId(), train.getInternalName(), train.getEntityClass(), train.getItem(), train.getTrainType(),
-                    train.getMHP(), train.getMaxSpeed(), train.getMass(), train.getFuelConsumption(), train.getWaterConsumption(), train.getHeatingTime(), train.getAccelerationRate(), train.getBrakeRate(), train.getTankCapacity(),
-                    train.getLiveries(), train.getGuiRenderScale(), train.getBogieLocoPosition(), train.getAdditionnalTooltip());
-            Traincraft.instance.traincraftRegistry.registerTrainRecord(trainRecord);
+            TrainSpec spec = train.getSpec();
+
+            Item item = new ItemRollingStock(Ctyrk4AddonInfo.modID + ":trains/" + spec.getIconName(), Ctyrk4_Addon_TCCE.tcAddonTab);
+            item.setUnlocalizedName(Ctyrk4AddonInfo.modID + ":" + spec.getItemName());
+            GameRegistry.registerItem(item, spec.getItemName());
+            spec.setItem(item);
+
+            EntityRegistry.registerModEntity(spec.getEntityClass(), spec.getInternalName(), train.ordinal() + 1,
+                    Ctyrk4_Addon_TCCE.instance, 512, 1, true);
+            Traincraft.instance.traincraftRegistry.registerTrainRecord(new Ctyrk4TrainRecord(spec));
         }
     }
 
-    public void registerRenderRecords() {
-        Side side = FMLCommonHandler.instance().getEffectiveSide();
-        if (side == Side.CLIENT) {
-            for (TrainRenderRecord render : Ctyrk4RenderEnum.values()) {
-                Traincraft.instance.traincraftRegistry.registerTrainRenderRecord(render);
-            }
-        }
-    }
-
-    public void registerSoundRecords() {
+    public static void registerSounds() {
         for (TrainSoundRecord sound : Ctyrk4EnumSounds.values()) {
             Traincraft.instance.traincraftRegistry.registerTrainSoundRecord(sound);
         }

@@ -1,20 +1,16 @@
 package cz.ctyrkaten.train.common.library;
 
-public class Ctyrk4AddonInfo {
+public final class Ctyrk4AddonInfo {
 
-	/* Mod relevant information */
-	public static final String modID = "tc_4ka_addon";
-	public static final String modName = "Ctyrk4 Addon for Traincraft";
-	public static final String modVersion = "1.6";
-	public static final String channel = "Ctyrk4_Addon";
-	public static final String keyChannel = "Ctyrk4Key";
-	public static final String rotationChannel = "4AddonRotation";
+    /** Also the resource domain, Forge and the assets folder both depend on it. */
+    public static final String modID = "tc_4ka_addon";
+    public static final String modName = "Ctyrk4 Addon for Traincraft";
+    /** Filled in by Gradle from build.properties. */
+    public static final String modVersion = "@VERSION1@";
 
-	/* Localization keys for versioning */
+    public static final String resourceLocation = modID;
+    public static final String trainsPrefix = "textures/trains/";
 
-	/* All the resources for the mod */
-	public static final String resourceLocation = "tc_4ka_addon";
-	public static final String guiPrefix = "textures/gui/";
-	public static final String trainsPrefix = "textures/trains/";
-	public static final String modelTexPrefix = "textures/models/";
+    private Ctyrk4AddonInfo() {
+    }
 }

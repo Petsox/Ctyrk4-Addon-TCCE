@@ -40,6 +40,20 @@ Building
 
 ./gradlew build
 
+Tuning trains in game
+---------------------
+
+Run the game with `./gradlew runClient` and press **F9** while riding or standing next to a train of this pack. The panel
+changes the constants of that train right away:
+
+* *Train* - speed, mass, bogie, coupling distance, rider position, ...
+* *Render* - offset, rotation and scale of the model
+* *Particles* - type and amount of smoke and cylinder steam, and the points they come from
+
+Use the - and + buttons or the mouse wheel (shift is ten times faster, ctrl ten times finer), or click a value and type it.
+Right click puts back the value from source. *Save* writes the changes into `Ctyrk4EnumTrains.java` and
+`Ctyrk4RenderEnum.java`. None of this exists outside of a development environment.
+
 License
 -------
 

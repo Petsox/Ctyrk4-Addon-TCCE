@@ -43,12 +43,6 @@ configurations {
     implementation.extendsFrom embedded
 }
 
-def commonManifest = {
-    attributes FMLCorePlugin: "li.cil.oc.common.launch.TransformerLoader"
-    attributes FMLCorePluginContainsFMLMod: "true"
-    attributes FMLAT: "oc_at.cfg"
-}
-
 version = config.modVersion.toString()
 group= "src.train" // http://maven.apache.org/guides/mini/guide-naming-conventions.html
 archivesBaseName = "Ctyrk4_Addon_TCCE"
@@ -62,15 +56,24 @@ minecraft {
 
 task deobfJar(type: Jar) {
     from sourceSets.main.output
-    exclude "cofh/**"
-    exclude "mods/**"
     configurations.embedded.each { dep ->
         from(project.zipTree(dep)) {
             exclude 'META-INF', 'META-INF/**'
         }
     }
     classifier = 'dev'
-    manifest commonManifest
+}
+
+// keeps the version in one place, build.properties
+processResources {
+    inputs.property "version", version
+    from(sourceSets.main.resources.srcDirs) {
+        include "mcmod.info"
+        expand "version": version
+    }
+    from(sourceSets.main.resources.srcDirs) {
+        exclude "mcmod.info"
+    }
 }
 
 repositories {

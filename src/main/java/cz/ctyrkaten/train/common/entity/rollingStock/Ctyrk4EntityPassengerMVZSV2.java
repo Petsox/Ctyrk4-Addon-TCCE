@@ -1,128 +1,107 @@
 package cz.ctyrkaten.train.common.entity.rollingStock;
 
+import cz.ctyrkaten.train.common.entity.RiderPosition;
+import cz.ctyrkaten.train.common.library.Ctyrk4EnumTrains;
+import cz.ctyrkaten.train.common.spec.TrainParam;
 import net.minecraft.entity.item.EntityMinecart;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
-import cz.ctyrkaten.train.common.Ctyrk4_Addon_TCCE;
 import train.common.Traincraft;
 import train.common.api.AbstractWorkCart;
-import train.common.core.util.TraincraftUtil;
 import train.common.library.GuiIDs;
 
-public class Ctyrk4EntityPassengerMVZSV2 extends AbstractWorkCart implements IInventory {
-	public Ctyrk4EntityPassengerMVZSV2(World world) {
-		super(world);
-		initWorkCart();
-	}
+/** Work wagon with a crafting table and a furnace on board. */
+public class Ctyrk4EntityPassengerMVZSV2 extends AbstractWorkCart {
 
-	public void initWorkCart() {
-		furnaceItemStacks = new ItemStack[3];
-		furnaceBurnTime = 0;
-		currentItemBurnTime = 0;
-		furnaceCookTime = 0;
-	}
+    private static final int KEY_INVENTORY = 7;
+    private static final int KEY_FURNACE = 9;
 
-	public Ctyrk4EntityPassengerMVZSV2(World world, double d, double d1, double d2) {
-		this(world);
-		setPosition(d, d1 + (double) yOffset, d2);
-		motionX = 0.0D;
-		motionY = 0.0D;
-		motionZ = 0.0D;
-		prevPosX = d;
-		prevPosY = d1;
-		prevPosZ = d2;
-	}
+    public Ctyrk4EntityPassengerMVZSV2(World world) {
+        super(world);
+        furnaceItemStacks = new ItemStack[3];
+    }
 
-	@Override
-	public void updateRiderPosition() {
-		TraincraftUtil.updateRider(this, -0.1, 0);
-	}
+    @Override
+    public void onUpdate() {
+        super.onUpdate();
+        updateBurning();
+    }
 
-	@Override
-	public void setDead() {
-		super.setDead();
-		isDead = true;
-	}
+    @Override
+    public void updateRiderPosition() {
+        RiderPosition.update(this);
+    }
 
-	@Override
-	public void pressKey(int i) {
-		if (riddenByEntity != null && riddenByEntity instanceof EntityPlayer) {
-			if (locked && !((EntityPlayer) riddenByEntity).getDisplayName().toLowerCase().equals(this.trainOwner.toLowerCase())) {
-				return;
-			}
-			if (i == 7) {
-				((EntityPlayer) riddenByEntity).openGui(Traincraft.instance, GuiIDs.CRAFTING_CART, worldObj, (int) this.posX, (int) this.posY, (int) this.posZ);
-			}
-			if (i == 9) {
-				((EntityPlayer) riddenByEntity).openGui(Traincraft.instance, GuiIDs.FURNACE_CART, worldObj, (int) this.posX, (int) this.posY, (int) this.posZ);
-			}
-		}
-	}
+    @Override
+    public float getOptimalDistance(EntityMinecart cart) {
+        return (float) Ctyrk4EnumTrains.specOf(this).get(TrainParam.COUPLING);
+    }
 
-	@Override
-	public void onUpdate() {
-		super.onUpdate();
-		updateBurning();
-	}
+    @Override
+    public void pressKey(int key) {
+        if (!(riddenByEntity instanceof EntityPlayer)) return;
+        EntityPlayer player = (EntityPlayer) riddenByEntity;
+        if (locked && !player.getDisplayName().equalsIgnoreCase(trainOwner)) return;
+        if (key == KEY_INVENTORY) {
+            player.openGui(Traincraft.instance, GuiIDs.CRAFTING_CART, worldObj, (int) posX, (int) posY, (int) posZ);
+        } else if (key == KEY_FURNACE) {
+            player.openGui(Traincraft.instance, GuiIDs.FURNACE_CART, worldObj, (int) posX, (int) posY, (int) posZ);
+        }
+    }
 
-	@Override
-	public int getSizeInventory() {
-		return 0;
-	}
+    @Override
+    public boolean interactFirst(EntityPlayer player) {
+        if (super.interactFirst(player)) return false;
+        if (worldObj.isRemote) return true;
+        if (lockThisCart(player.inventory.getCurrentItem(), player)) return true;
+        boolean takenByOther = riddenByEntity instanceof EntityPlayer && riddenByEntity != player;
+        if (!takenByOther) player.mountEntity(this);
+        return true;
+    }
 
-	@Override
-	public String getInventoryName() {
-		return "MVZSv2";
-	}
+    @Override
+    public void setDead() {
+        super.setDead();
+        isDead = true;
+    }
 
-	@Override
-	public int getInventoryStackLimit() {
-		return 0;
-	}
+    @Override
+    public boolean canBeRidden() {
+        return true;
+    }
 
-	@Override
-	public boolean interactFirst(EntityPlayer entityplayer) {
-		if ((super.interactFirst(entityplayer))) {
-			return false;
-		}
-		if (!worldObj.isRemote) {
-			ItemStack itemstack = entityplayer.inventory.getCurrentItem();
-			if(lockThisCart(itemstack, entityplayer))return true;
-			if (riddenByEntity != null && (riddenByEntity instanceof EntityPlayer) && riddenByEntity != entityplayer) {
-				return true;
-			}
-			if (!worldObj.isRemote) {
-				entityplayer.mountEntity(this);
-			}
-		}
-		return true;
-	}
+    @Override
+    public boolean isStorageCart() {
+        return false;
+    }
 
-	@Override
-	public boolean isUseableByPlayer(EntityPlayer entityplayer) {
-		return !isDead && entityplayer.getDistanceSqToEntity(this) <= 64D;
-	}
-	@Override
-	public boolean isStorageCart() {
-		return false;
-	}
+    @Override
+    public int getSizeInventory() {
+        return 0;
+    }
 
-	@Override
-	public boolean canBeRidden() {
-		return true;
-	}
+    @Override
+    public int getInventoryStackLimit() {
+        return 0;
+    }
 
-	@Override
-	public float getOptimalDistance(EntityMinecart cart) {
-		return 3.87F;
-	}
+    @Override
+    public String getInventoryName() {
+        return Ctyrk4EnumTrains.specOf(this).getDisplayName();
+    }
 
-	@Override
-	public boolean isItemValidForSlot(int i, ItemStack itemstack) {
-		return true;
-	}
+    @Override
+    public boolean isUseableByPlayer(EntityPlayer player) {
+        return !isDead && player.getDistanceSqToEntity(this) <= 64D;
+    }
 
-	public void markDirty(){}
+    @Override
+    public boolean isItemValidForSlot(int slot, ItemStack stack) {
+        return true;
+    }
+
+    @Override
+    public void markDirty() {
+    }
 }
