@@ -141,7 +141,7 @@ public enum Ctyrk4EnumTrains {
             .bogie(-4.25).coupling(0.475).rider(3.75, 0.3)),
     LOCO_CD363(electric("locoElectricCD363", "Loco Electric CD363", Ctyrk4EntityLocoElectricCD363.class)
             .item("minecartLocoCD363", "CD_363")
-            .liveries("Blue", "Red", "LightBlue", "362", "tpanterka", "Cargo")
+            .liveries("Blue", "Red", "LightBlue", "362", "tpanterka", "Cargo", "RunCzech")
             .power(4446).maxSpeed(121).accel(0.7).brake(0.965)
             .fuelUse(10).heating(170).tank(6850)
             .bogie(-4.25).coupling(0.475).rider(4, 0.2)),
@@ -588,7 +588,7 @@ public enum Ctyrk4EnumTrains {
             .bogie(-4.25).coupling(0.475).rider(4.15, 0.1)),
     LOCO_CD362(electric("locoElectricCD362", "Loco Electric CD362", Ctyrk4EntityLocoElectricCD362.class)
             .item("minecartLocoCD362", "CD_362")
-            .liveries("Najbrt", "RunCzech")
+            .liveries("Najbrt")
             .power(4446).maxSpeed(141).accel(0.7).brake(0.965)
             .fuelUse(10).heating(170).tank(6850)
             .bogie(-4.25).coupling(0.475).rider(4.15, 0.1)),
