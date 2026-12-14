@@ -8,6 +8,7 @@ import train.common.api.AbstractTrains;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 import static cz.ctyrkaten.train.common.spec.TrainParam.*;
 
@@ -22,6 +23,7 @@ public final class TrainSpec extends ParamSet<TrainParam> {
     private String iconName;
     private List<String> liveries = Collections.emptyList();
     private String tooltip;
+    private final SeatPlan seatPlan = new SeatPlan(this);
     private Item item;
 
     private TrainSpec(String trainType, String trainId, String internalName, Class<? extends AbstractTrains> entityClass) {
@@ -54,7 +56,7 @@ public final class TrainSpec extends ParamSet<TrainParam> {
     }
 
     public static TrainSpec passenger(String trainId, String internalName, Class<? extends AbstractTrains> entityClass) {
-        return new TrainSpec("passenger", trainId, internalName, entityClass);
+        return new TrainSpec("passenger", trainId, internalName, entityClass).railcar();
     }
 
     public static TrainSpec freight(String trainId, String internalName, Class<? extends AbstractTrains> entityClass) {
@@ -159,6 +161,26 @@ public final class TrainSpec extends ParamSet<TrainParam> {
         return with(RIDER_FORWARD, forward).with(RIDER_UP, up);
     }
 
+    /**
+     * Passenger seats, each one {@link #at} a position relative to the entity. The driver sits at {@link #rider} and
+     * does not count. Passenger cars have rows of seats when this is left out.
+     */
+    public TrainSpec seats(double[]... seats) {
+        seatPlan.define(seats);
+        return this;
+    }
+
+    /** For locomotives that carry passengers, gives them rows of seats like a passenger car has. */
+    public TrainSpec railcar() {
+        seatPlan.fillWithRows();
+        return this;
+    }
+
+    /** A point in blocks: forward, up, left. */
+    public static double[] at(double forward, double up, double left) {
+        return new double[]{forward, up, left};
+    }
+
     private TrainSpec with(TrainParam param, double value) {
         define(param, value);
         return this;
@@ -195,6 +217,23 @@ public final class TrainSpec extends ParamSet<TrainParam> {
     /** Null for the usual pack name. */
     public String getTooltip() {
         return tooltip;
+    }
+
+    public SeatPlan getSeatPlan() {
+        return seatPlan;
+    }
+
+    @Override
+    public Map<String, String> changedCalls() {
+        Map<String, String> calls = super.changedCalls();
+        if (seatPlan.isChanged()) calls.put("seats", seatPlan.toSource());
+        return calls;
+    }
+
+    @Override
+    public void markSaved() {
+        super.markSaved();
+        seatPlan.markSaved();
     }
 
     public Item getItem() {

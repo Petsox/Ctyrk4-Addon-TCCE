@@ -2,8 +2,8 @@
 
 package cz.ctyrkaten.train.client.render.models;
 
-import fexcraft.tmt.slim.ModelConverter;
-import fexcraft.tmt.slim.ModelRendererTurbo;
+import tmt.ModelConverter;
+import tmt.ModelRendererTurbo;
 
 /** This file was exported via the (Default) FlansMod Exporter of<br>
  *  FMT (Fex's Modelling Toolbox) v.2.6.5 &copy; 2024 - Fexcraft.net<br>
@@ -762,11 +762,11 @@ public class ModelCD850 extends ModelConverter {
 		bodyModel[185].setRotationPoint(-76.0f, -9.0f, -22.5f);
 
 		bodyModel[186] = new ModelRendererTurbo(this, 177, 89, textureX, textureY); // Box 33
-		bodyModel[186].addBox(0f, 0f, 0f, 0, 10, 1.5f);
+		bodyModel[186].addShapeBox(0f, 0f, 0f, 0, 10, 1.5f, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 		bodyModel[186].setRotationPoint(-52.5f, -9.0f, -23.0f);
 
 		bodyModel[187] = new ModelRendererTurbo(this, 177, 89, textureX, textureY); // Box 34
-		bodyModel[187].addBox(0, 0, 0, 0, 10, 1.5f);
+		bodyModel[187].addShapeBox(0, 0, 0, 0, 10, 1.5f, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 		bodyModel[187].setRotationPoint(-52.5f, -9.0f, -1.5f);
 
 		bodyModel[188] = new ModelRendererTurbo(this, 185, 113, textureX, textureY); // Box 366

@@ -2,8 +2,8 @@
 
 package cz.ctyrkaten.train.client.render.models;
 
-import fexcraft.tmt.slim.ModelConverter;
-import fexcraft.tmt.slim.ModelRendererTurbo;
+import tmt.ModelConverter;
+import tmt.ModelRendererTurbo;
 
 /** This file was exported via the (Default) FlansMod Exporter of<br>
  *  FMT (Fex's Modelling Toolbox) v.2.6.5 &copy; 2024 - Fexcraft.net<br>
@@ -306,11 +306,11 @@ public class ModelCD820 extends ModelConverter {
 		bodyModel[71].setRotationPoint(14.0f, 6.0f, -18.0f);
 
 		bodyModel[72] = new ModelRendererTurbo(this, 425, 17, textureX, textureY); // Box 49
-		bodyModel[72].addBox(0, 0, 0, 2.5f, 1, 1);
+		bodyModel[72].addShapeBox(0, 0, 0, 2.5f, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 		bodyModel[72].setRotationPoint(14.0f, 7.0f, -5.25f);
 
 		bodyModel[73] = new ModelRendererTurbo(this, 457, 17, textureX, textureY); // Box 50
-		bodyModel[73].addBox(0, 0, 0, 2.5f, 1, 1);
+		bodyModel[73].addShapeBox(0, 0, 0, 2.5f, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 		bodyModel[73].setRotationPoint(16.0f, 7.0f, -5.25f);
 
 		bodyModel[74] = new ModelRendererTurbo(this, 449, 17, textureX, textureY); // Box 51
@@ -326,11 +326,11 @@ public class ModelCD820 extends ModelConverter {
 		bodyModel[76].setRotationPoint(24.0f, 4.0f, -17.0f);
 
 		bodyModel[77] = new ModelRendererTurbo(this, 473, 9, textureX, textureY); // Box 50
-		bodyModel[77].addBox(0, 0, 0, 2.5f, 1, 1.5f);
+		bodyModel[77].addShapeBox(0, 0, 0, 2.5f, 1, 1.5f, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 		bodyModel[77].setRotationPoint(25.0f, 7.0f, -6.25f);
 
 		bodyModel[78] = new ModelRendererTurbo(this, 393, 33, textureX, textureY); // Box 51
-		bodyModel[78].addBox(0, 0, 0, 2.5f, 1, 1.5f);
+		bodyModel[78].addShapeBox(0, 0, 0, 2.5f, 1, 1.5f, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 		bodyModel[78].setRotationPoint(27.0f, 7.0f, -6.25f);
 
 		bodyModel[79] = new ModelRendererTurbo(this, 505, 17, textureX, textureY); // Box 52
@@ -478,11 +478,11 @@ public class ModelCD820 extends ModelConverter {
 		bodyModel[114].setRotationPoint(-60.0f, 6.0f, -18.0f);
 
 		bodyModel[115] = new ModelRendererTurbo(this, 481, 41, textureX, textureY); // Box 167
-		bodyModel[115].addBox(0, 0, 0, 2.5f, 1, 1);
+		bodyModel[115].addShapeBox(0, 0, 0, 2.5f, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 		bodyModel[115].setRotationPoint(-60.0f, 7.0f, -17.75f);
 
 		bodyModel[116] = new ModelRendererTurbo(this, 1, 49, textureX, textureY); // Box 168
-		bodyModel[116].addBox(0, 0, 0, 2.5f, 1, 1);
+		bodyModel[116].addShapeBox(0, 0, 0, 2.5f, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 		bodyModel[116].setRotationPoint(-58.0f, 7.0f, -17.75f);
 
 		bodyModel[117] = new ModelRendererTurbo(this, 9, 49, textureX, textureY); // Box 169
@@ -498,11 +498,11 @@ public class ModelCD820 extends ModelConverter {
 		bodyModel[119].setRotationPoint(-50.0f, 4.0f, -17.0f);
 
 		bodyModel[120] = new ModelRendererTurbo(this, 57, 49, textureX, textureY); // Box 172
-		bodyModel[120].addBox(0, 0, 0, 2.5f, 1, 1);
+		bodyModel[120].addShapeBox(0, 0, 0, 2.5f, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 		bodyModel[120].setRotationPoint(-49.0f, 7.0f, -17.75f);
 
 		bodyModel[121] = new ModelRendererTurbo(this, 89, 49, textureX, textureY); // Box 173
-		bodyModel[121].addBox(0, 0, 0, 2.5f, 1, 1);
+		bodyModel[121].addShapeBox(0, 0, 0, 2.5f, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 		bodyModel[121].setRotationPoint(-47.0f, 7.0f, -17.75f);
 
 		bodyModel[122] = new ModelRendererTurbo(this, 129, 49, textureX, textureY); // Box 174
@@ -1154,35 +1154,35 @@ public class ModelCD820 extends ModelConverter {
 		bodyModel[283].setRotationPoint(-70.5f, -5.0f, -5.0f);
 
 		bodyModel[284] = new ModelRendererTurbo(this, 129, 89, textureX, textureY); // Box 396
-		bodyModel[284].addBox(0, 0, 0, 2.5f, 1, 1);
+		bodyModel[284].addShapeBox(0, 0, 0, 2.5f, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 		bodyModel[284].setRotationPoint(-60.0f, 7.0f, -5.25f);
 
 		bodyModel[285] = new ModelRendererTurbo(this, 377, 97, textureX, textureY); // Box 397
-		bodyModel[285].addBox(0, 0, 0, 2.5f, 1, 1);
+		bodyModel[285].addShapeBox(0, 0, 0, 2.5f, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 		bodyModel[285].setRotationPoint(-58.0f, 7.0f, -5.25f);
 
 		bodyModel[286] = new ModelRendererTurbo(this, 145, 105, textureX, textureY); // Box 398
-		bodyModel[286].addBox(0, 0, 0, 2.5f, 1, 1);
+		bodyModel[286].addShapeBox(0, 0, 0, 2.5f, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 		bodyModel[286].setRotationPoint(-49.0f, 7.0f, -5.25f);
 
 		bodyModel[287] = new ModelRendererTurbo(this, 393, 105, textureX, textureY); // Box 399
-		bodyModel[287].addBox(0, 0, 0, 2.5f, 1, 1);
+		bodyModel[287].addShapeBox(0, 0, 0, 2.5f, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 		bodyModel[287].setRotationPoint(-47.0f, 7.0f, -5.25f);
 
 		bodyModel[288] = new ModelRendererTurbo(this, 201, 113, textureX, textureY); // Box 400
-		bodyModel[288].addBox(0, 0, 0, 2.5f, 1, 1);
+		bodyModel[288].addShapeBox(0, 0, 0, 2.5f, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 		bodyModel[288].setRotationPoint(16.0f, 7.0f, -17.75f);
 
 		bodyModel[289] = new ModelRendererTurbo(this, 297, 113, textureX, textureY); // Box 401
-		bodyModel[289].addBox(0, 0, 0, 2.5f, 1, 1);
+		bodyModel[289].addShapeBox(0, 0, 0, 2.5f, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 		bodyModel[289].setRotationPoint(14.0f, 7.0f, -17.75f);
 
 		bodyModel[290] = new ModelRendererTurbo(this, 345, 113, textureX, textureY); // Box 402
-		bodyModel[290].addBox(0, 0, 0, 2.5f, 1, 1);
+		bodyModel[290].addShapeBox(0, 0, 0, 2.5f, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 		bodyModel[290].setRotationPoint(25.0f, 7.0f, -17.75f);
 
 		bodyModel[291] = new ModelRendererTurbo(this, 369, 113, textureX, textureY); // Box 403
-		bodyModel[291].addBox(0, 0, 0, 2.5f, 1, 1);
+		bodyModel[291].addShapeBox(0, 0, 0, 2.5f, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 		bodyModel[291].setRotationPoint(27.0f, 7.0f, -17.75f);
 
 		bodyModel[292] = new ModelRendererTurbo(this, 349, 23, textureX, textureY); // Box 0

@@ -1,11 +1,18 @@
 package cz.ctyrkaten.train.common.library;
 
 import cz.ctyrkaten.train.common.entity.rollingStock.*;
-import train.common.api.TrainSoundRecord;
-import train.common.library.Info;
+import train.common.api.AbstractTrains;
+import train.common.library.sounds.SoundRecord;
 
-/** Sounds of the locomotives. One without an entry here is silent. */
-public enum Ctyrk4EnumSounds implements TrainSoundRecord {
+import java.util.HashMap;
+import java.util.Map;
+
+/** Sounds of the locomotives. One without an entry of its own uses the default of its kind. */
+public enum Ctyrk4EnumSounds {
+
+    DEFAULT_DIESEL(null, "tc_4ka_addon:cdhorn", 0.8F, "chme3_idle", 0.65F, 40, "chme3_idle", 0.65F, 40, true),
+    DEFAULT_ELECTRIC(null, "tc_4ka_addon:cdwhistle", 1F, "vl10_idle", 0.6F, 50, "vl10_idle", 0.6F, 50, false),
+    DEFAULT_STEAM(null, "class62_horn", 0.8F, "steam_run", 0.4F, 20, "steam_run", 0.4F, 20, true),
 
     // Horn
     LOCO_CD854(Ctyrk4EntityLocoDieselCD854.class, "tc_4ka_addon:horn954_854", 0.8F, "chme3_idle", 0.65F, 40, "chme3_idle", 0.65F, 40, true),
@@ -35,13 +42,13 @@ public enum Ctyrk4EnumSounds implements TrainSoundRecord {
 
     // Other
     LOCO_RE420(Ctyrk4EntityLocoElectricRE420.class, "mg_horn", 1F, "mg_run", 0.6F, 8, "mg_idle", 0.4F, 50, false),
-    LOCO_8171M(Ctyrk4EntityLocoElectric8171MLoco.class, "446Horn", 0.8F, "vl10_idle", 0.6F, 50, "vl10_idle", 0.6F, 50, false),
-    LOCO_CD471(Ctyrk4EntityLocoElectricCD471Motor.class, "446Horn", 0.8F, "vl10_idle", 0.6F, 50, "vl10_idle", 0.6F, 50, false),
-    LOCO_CD971(Ctyrk4EntityLocoElectricCD471Tail.class, "446Horn", 0.8F, "vl10_idle", 0.6F, 50, "vl10_idle", 0.6F, 50, false),
-    LOCO_M1(Ctyrk4EntityLocoElectricM1.class, "446Horn", 0.8F, "vl10_idle", 0.6F, 50, "vl10_idle", 0.6F, 50, false),
+    LOCO_8171M(Ctyrk4EntityLocoElectric8171MLoco.class, "tc_4ka_addon:cdhorn", 0.8F, "vl10_idle", 0.6F, 50, "vl10_idle", 0.6F, 50, false),
+    LOCO_CD471(Ctyrk4EntityLocoElectricCD471Motor.class, "tc_4ka_addon:cdhorn", 0.8F, "vl10_idle", 0.6F, 50, "vl10_idle", 0.6F, 50, false),
+    LOCO_CD971(Ctyrk4EntityLocoElectricCD471Tail.class, "tc_4ka_addon:cdhorn", 0.8F, "vl10_idle", 0.6F, 50, "vl10_idle", 0.6F, 50, false),
+    LOCO_M1(Ctyrk4EntityLocoElectricM1.class, "tc_4ka_addon:cdhorn", 0.8F, "vl10_idle", 0.6F, 50, "vl10_idle", 0.6F, 50, false),
     LOCO_CD843(Ctyrk4EntityLocoDieselCD843.class, "british_two_tone", 0.8F, "chme3_idle", 0.65F, 40, "chme3_idle", 0.65F, 40, false),
     LOCO_T4(Ctyrk4EntityElectricT4.class, "tram_bell", 1F, "vl10_idle", 0.6F, 50, "vl10_idle", 0.6F, 50, false),
-    LOCO_CD650(Ctyrk4EntityLocoElectricCD650Loco.class, "4300_horn", 1F, "vl10_idle", 0.65F, 10, "vl10_idle", 0.6F, 40, false),
+    LOCO_CD650(Ctyrk4EntityLocoElectricCD650Loco.class, "tc_4ka_addon:cdhorn2", 1F, "vl10_idle", 0.65F, 10, "vl10_idle", 0.6F, 40, false),
     LOCO_ARR845(Ctyrk4EntityLocoDieselARR845.class, "british_two_tone", 0.8F, "chme3_idle", 0.65F, 40, "chme3_idle", 0.65F, 40, false),
     LOCO_CD383(Ctyrk4EntityLocoElectricCD383.class, "tc_4ka_addon:cdhorn2", 1F, "vl10_idle", 0.8F, 10, "vl10_idle", 0.6F, 50, false),
     LOCO_ZSSK383(Ctyrk4EntityLocoElectricZSSK383.class, "tc_4ka_addon:cdhorn2", 1F, "vl10_idle", 0.8F, 10, "vl10_idle", 0.6F, 50, false),
@@ -54,19 +61,19 @@ public enum Ctyrk4EnumSounds implements TrainSoundRecord {
     LOCO_SDLOW(Ctyrk4EntityLocoDieselSDLow.class, "sd70_horn", 0.8F, "steam_run", 0.4F, 20, "steam_run", 0.4F, 20, true),
     LOCO_SDBUNIT(Ctyrk4EntityLocoDieselSDBUnit.class, "sd70_horn", 0.8F, "steam_run", 0.4F, 20, "steam_run", 0.4F, 20, true),
     LOCO_SD(Ctyrk4EntityLocoDieselSD.class, "sd70_horn", 1.0F, "steam_run", 0.4F, 20, "steam_run", 0.4F, 20, true),
-    LOCO_U57(Ctyrk4EntityLocoSteamU57.class, "hancock_3chime", 0.8F, "steam_run", 0.2F, 20, "steam_run", 0.2F, 20, true),
+    LOCO_U57(Ctyrk4EntityLocoSteamU57.class, "class62_horn", 0.8F, "steam_run", 0.2F, 20, "steam_run", 0.2F, 20, true),
     ;
 
+    private static final Map<Class<?>, SoundRecord> BY_ENTITY = new HashMap<>();
+
+    static {
+        for (Ctyrk4EnumSounds sound : values()) {
+            BY_ENTITY.put(sound.entityClass, sound.record);
+        }
+    }
+
     private final Class<?> entityClass;
-    private final String horn;
-    private final float hornVolume;
-    private final String run;
-    private final float runVolume;
-    private final int runSoundLength;
-    private final String idle;
-    private final float idleVolume;
-    private final int idleSoundLength;
-    private final boolean soundChangeWithSpeed;
+    private final SoundRecord record;
 
     /**
      * Sounds without a mod prefix come from Traincraft. Lengths are in ticks.
@@ -76,68 +83,14 @@ public enum Ctyrk4EnumSounds implements TrainSoundRecord {
     Ctyrk4EnumSounds(Class<?> entityClass, String horn, float hornVolume, String run, float runVolume, int runSoundLength,
                      String idle, float idleVolume, int idleSoundLength, boolean soundChangeWithSpeed) {
         this.entityClass = entityClass;
-        this.horn = withPrefix(horn);
-        this.hornVolume = hornVolume;
-        this.run = withPrefix(run);
-        this.runVolume = runVolume;
-        this.runSoundLength = runSoundLength;
-        this.idle = withPrefix(idle);
-        this.idleVolume = idleVolume;
-        this.idleSoundLength = idleSoundLength;
-        this.soundChangeWithSpeed = soundChangeWithSpeed;
+        // FoxTC skips the engine sounds when the bell is an empty string, a blank one only stays silent
+        String noBell = " ";
+        record = new SoundRecord(entityClass, horn, hornVolume, run, runVolume, runSoundLength,
+                idle, idleVolume, idleSoundLength, soundChangeWithSpeed, noBell, 0);
     }
 
-    private static String withPrefix(String sound) {
-        return sound.contains(":") ? sound : Info.resourceLocation + ":" + sound;
-    }
-
-    @Override
-    public Class<?> getEntityClass() {
-        return entityClass;
-    }
-
-    @Override
-    public String getHornString() {
-        return horn;
-    }
-
-    @Override
-    public Float getHornVolume() {
-        return hornVolume;
-    }
-
-    @Override
-    public String getRunString() {
-        return run;
-    }
-
-    @Override
-    public Float getRunVolume() {
-        return runVolume;
-    }
-
-    @Override
-    public int getRunSoundLength() {
-        return runSoundLength;
-    }
-
-    @Override
-    public String getIdleString() {
-        return idle;
-    }
-
-    @Override
-    public Float getIdleVolume() {
-        return idleVolume;
-    }
-
-    @Override
-    public int getIdleSoundLength() {
-        return idleSoundLength;
-    }
-
-    @Override
-    public boolean getSoundChangeWithSpeed() {
-        return soundChangeWithSpeed;
+    public static SoundRecord of(AbstractTrains train, Ctyrk4EnumSounds fallback) {
+        SoundRecord record = BY_ENTITY.get(train.getClass());
+        return record == null ? fallback.record : record;
     }
 }

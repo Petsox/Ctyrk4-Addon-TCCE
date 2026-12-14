@@ -45,3 +45,19 @@
 | Open Wagon       | ???                     | Eas                                                  | from former TC    | ❓ |
 | VL10             | ???                     | 131                                                  | from former TC    | ❓ |
 | V60              | ???                     | Rakušanka (715)                                      | from former TC    | ❓ |
+
+Models FoxTC does not have
+--------------------------
+
+Traincraft CE includes these models, FoxTC does not, so this branch carries its own copies in `client/render/models/tcce`.
+The ones marked ❓ are not covered by the permissions above and need to be cleared before a release.
+
+| MODEL                                     | USED BY                | RESULT                              |
+|-------------------------------------------|------------------------|-------------------------------------|
+| 175, HLE 18, 321, 390, BR Mk2f            | 845, 383, Bfhpvee295, Afmpz, Bdmtee, 680, Bdtn | ✅ (chazi, see above) |
+| Ore Jenny trucks                          | 127 motor              | ✅ (bidahochi, see above)           |
+| B80C                                      | DPS Tram               | ❓                                  |
+| Duewag GT6ZR                              | Kockov Tram            | ❓                                  |
+| BR Mk4 coach and buffet                   | Bmpz, ARbmpz           | ❓                                  |
+| Britannia, BR1 tender, Mk1 TSO            | HP set                 | ❓                                  |
+| Type A truck, Renfe bogie                 | 720, 470, 471, M1      | ❓                                  |

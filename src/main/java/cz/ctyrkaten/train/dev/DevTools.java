@@ -4,8 +4,12 @@ import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.network.NetworkRegistry;
+import cpw.mods.fml.common.network.simpleimpl.IMessage;
+import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
+import cpw.mods.fml.common.network.simpleimpl.MessageContext;
 import cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import cpw.mods.fml.relauncher.Side;
+import cz.ctyrkaten.train.common.Ctyrk4_Addon_TCCE;
 import net.minecraft.launchwrapper.Launch;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.World;
@@ -22,7 +26,7 @@ public final class DevTools {
     public static final SimpleNetworkWrapper NETWORK = NetworkRegistry.INSTANCE.newSimpleChannel("tc_4ka_dev");
 
     /** Messages arrive on the network thread and wait here for the server's own one. */
-    private static final Queue<TuneMessage> QUEUE = new ConcurrentLinkedQueue<TuneMessage>();
+    private static final Queue<TrainChange> QUEUE = new ConcurrentLinkedQueue<TrainChange>();
 
     private DevTools() {
     }
@@ -32,25 +36,42 @@ public final class DevTools {
     }
 
     public static void register() {
-        NETWORK.registerMessage(TuneMessage.ServerHandler.class, TuneMessage.class, 0, Side.SERVER);
-        NETWORK.registerMessage(TuneMessage.ClientHandler.class, TuneMessage.class, 1, Side.CLIENT);
+        NETWORK.registerMessage(TuneHandler.class, TuneMessage.class, 0, Side.SERVER);
+        NETWORK.registerMessage(TuneHandler.class, TuneMessage.class, 0, Side.CLIENT);
+        NETWORK.registerMessage(SeatsHandler.class, SeatsMessage.class, 1, Side.SERVER);
+        NETWORK.registerMessage(SeatsHandler.class, SeatsMessage.class, 1, Side.CLIENT);
         FMLCommonHandler.instance().bus().register(new DevTools());
     }
 
-    static void enqueue(TuneMessage message) {
-        QUEUE.add(message);
+    /** Forge registers handlers by class name, so every message needs one of its own. */
+    public static class TuneHandler extends Handler<TuneMessage> {
+    }
+
+    public static class SeatsHandler extends Handler<SeatsMessage> {
+    }
+
+    private abstract static class Handler<M extends TrainChange> implements IMessageHandler<M, IMessage> {
+        @Override
+        public IMessage onMessage(M message, MessageContext context) {
+            if (context.side == Side.SERVER) {
+                QUEUE.add(message);
+            } else {
+                Ctyrk4_Addon_TCCE.proxy.enqueueChange(message);
+            }
+            return null;
+        }
     }
 
     @SubscribeEvent
     public void onServerTick(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.START) return;
-        TuneMessage message;
-        while ((message = QUEUE.poll()) != null) {
-            if (!message.apply()) continue;
+        TrainChange change;
+        while ((change = QUEUE.poll()) != null) {
+            if (!change.apply()) continue;
             for (World world : MinecraftServer.getServer().worldServers) {
-                LiveTrains.refresh(world, message.getSpec());
+                LiveTrains.refresh(world, change.getSpec());
             }
-            NETWORK.sendToAll(message);
+            NETWORK.sendToAll(change);
         }
     }
 }

@@ -4,6 +4,7 @@ import cz.ctyrkaten.train.client.render.Ctyrk4RenderEnum;
 import cz.ctyrkaten.train.client.render.RenderParam;
 import cz.ctyrkaten.train.client.render.RenderSpec;
 import cz.ctyrkaten.train.common.Ctyrk4_Addon_TCCE;
+import cz.ctyrkaten.train.common.entity.SeatedTrain;
 import cz.ctyrkaten.train.common.library.Ctyrk4EnumTrains;
 import cz.ctyrkaten.train.common.spec.TrainParam;
 import cz.ctyrkaten.train.common.spec.TrainSpec;
@@ -30,7 +31,7 @@ import java.util.List;
 public class GuiTrainTuner extends GuiScreen {
 
     private enum Tab {
-        TRAIN("Train"), RENDER("Render"), PARTICLES("Particles");
+        TRAIN("Train"), RENDER("Render"), PARTICLES("Particles"), SEATS("Seats");
 
         final String title;
 
@@ -39,14 +40,14 @@ public class GuiTrainTuner extends GuiScreen {
         }
     }
 
-    private static final int WIDTH = 182;
+    private static final int WIDTH = 214;
     private static final int ROW_HEIGHT = 11;
     private static final int ROWS_TOP = 39;
     /** Space for the buttons and the status line. */
     private static final int FOOTER_HEIGHT = 35;
     private static final int VALUE_X = 92;
-    private static final int MINUS_X = 153;
-    private static final int PLUS_X = 167;
+    private static final int MINUS_X = 185;
+    private static final int PLUS_X = 199;
     private static final int STEP_WIDTH = 12;
     /** Ticks a step button has to be held before it repeats. */
     private static final int REPEAT_DELAY = 8;
@@ -64,6 +65,7 @@ public class GuiTrainTuner extends GuiScreen {
     private final EntityRollingStock entity;
     private final TrainSpec trainSpec;
     private final RenderSpec renderSpec;
+    private final SeatRows seatRows;
 
     private Tab tab = Tab.TRAIN;
     private List<TunerRow> rows;
@@ -83,6 +85,7 @@ public class GuiTrainTuner extends GuiScreen {
         this.entity = entity;
         trainSpec = train.getSpec();
         renderSpec = Ctyrk4RenderEnum.valueOf(train.name()).getSpec();
+        seatRows = new SeatRows(train);
         rows = createRows();
     }
 
@@ -99,8 +102,10 @@ public class GuiTrainTuner extends GuiScreen {
                     rows.add(new ParamRow<RenderParam>(renderSpec, param));
                 }
                 return rows;
-            default:
+            case PARTICLES:
                 return ParticleRows.of(renderSpec);
+            default:
+                return seatRows.create();
         }
     }
 
@@ -125,7 +130,7 @@ public class GuiTrainTuner extends GuiScreen {
         int tabWidth = (WIDTH - 8) / Tab.values().length;
         for (Tab each : Tab.values()) {
             GuiButton button = new GuiButton(each.ordinal(), 4 + each.ordinal() * tabWidth, 16, tabWidth - 1, 20, each.title);
-            button.enabled = each != tab;
+            button.enabled = each != tab && (each != Tab.SEATS || entity instanceof SeatedTrain);
             buttonList.add(button);
         }
         int half = (WIDTH - 8) / 2;
@@ -182,6 +187,7 @@ public class GuiTrainTuner extends GuiScreen {
         }
         renderSpec.getSmoke().revert();
         renderSpec.getExplosion().revert();
+        seatRows.revert();
         rows = createRows();
         scrollList(0);
         status = "Reverted to source";
@@ -274,12 +280,11 @@ public class GuiTrainTuner extends GuiScreen {
     private void step(int row, int direction) {
         status = "";
         rows.get(row).step(direction, stepScale());
-        refreshParticleRows();
+        refreshRows();
     }
 
-    /** Turning particles on or off and adding points changes which rows there are. */
-    private void refreshParticleRows() {
-        if (tab != Tab.PARTICLES) return;
+    /** Adding and removing things changes which rows there are. */
+    private void refreshRows() {
         rows = createRows();
         scrollList(0);
     }
@@ -293,10 +298,10 @@ public class GuiTrainTuner extends GuiScreen {
             boolean hasValue = rows.get(row).text() != null;
             if (button == 1) {
                 rows.get(row).revert();
-                refreshParticleRows();
+                refreshRows();
             } else if (!hasValue) {
                 rows.get(row).click();
-                refreshParticleRows();
+                refreshRows();
             } else if (direction != 0) {
                 heldRow = row;
                 heldDirection = direction;
@@ -328,9 +333,9 @@ public class GuiTrainTuner extends GuiScreen {
         if (editor != null) editor.updateCursorCounter();
         if (!Mouse.isButtonDown(0)) heldRow = -1;
         if (heldRow >= 0 && heldRow < rows.size() && ticks - heldSince > REPEAT_DELAY) step(heldRow, heldDirection);
-        if (tab == Tab.PARTICLES && !entity.isDead && ticks % PREVIEW_INTERVAL == 0) {
-            ParticleRows.preview(entity, renderSpec);
-        }
+        if (entity.isDead || ticks % PREVIEW_INTERVAL != 0) return;
+        if (tab == Tab.PARTICLES) ParticleRows.preview(entity, renderSpec);
+        if (tab == Tab.SEATS) seatRows.preview(entity);
     }
 
     private void startEditing(int row) {
@@ -354,7 +359,7 @@ public class GuiTrainTuner extends GuiScreen {
         stopEditing();
         try {
             rows.get(row).type(text);
-            refreshParticleRows();
+            refreshRows();
         } catch (NumberFormatException e) {
             status = "Not a number: " + text;
         }

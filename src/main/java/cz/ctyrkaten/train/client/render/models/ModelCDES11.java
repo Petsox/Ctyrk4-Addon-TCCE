@@ -1,6 +1,6 @@
 package cz.ctyrkaten.train.client.render.models;
 
-import fexcraft.tmt.slim.ModelBase;
+import tmt.ModelBase;
 import net.minecraft.entity.Entity;
 import org.lwjgl.opengl.GL11;
 import train.client.render.CustomModelRenderer;

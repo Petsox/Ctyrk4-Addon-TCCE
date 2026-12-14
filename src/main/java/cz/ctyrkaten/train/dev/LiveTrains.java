@@ -48,5 +48,9 @@ public final class LiveTrains {
             bogie.setDead();
             ReflectionHelper.setPrivateValue(EntityRollingStock.class, train, false, "hasSpawnedBogie");
         }
+
+        // seats are laid out again when the color is not the one they were made for, riders keep theirs by name
+        ReflectionHelper.setPrivateValue(EntityRollingStock.class, train, Integer.MIN_VALUE, "seatLayoutColor");
+        train.getSeatLayoutForRuntime();
     }
 }

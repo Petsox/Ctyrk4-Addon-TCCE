@@ -1,27 +1,29 @@
 package cz.ctyrkaten.train.client.render;
 
 import cz.ctyrkaten.train.common.library.Ctyrk4AddonInfo;
+import cz.ctyrkaten.train.common.library.Liveries;
 import cz.ctyrkaten.train.common.spec.ParamSet;
-import fexcraft.tmt.slim.ModelBase;
+import cz.ctyrkaten.train.common.spec.TrainSpec;
 import net.minecraft.util.ResourceLocation;
+import tmt.ModelBase;
+import train.client.render.register.ITrainRenderRecord;
+import train.client.render.register.SubTrainRenderRecord;
 import train.common.api.AbstractTrains;
-import train.common.api.TrainRenderRecord;
 
-import java.util.ArrayList;
 import java.util.Map;
 
 import static cz.ctyrkaten.train.client.render.RenderParam.*;
 
 /** Looks of one train. Traincraft reads it every frame, so tuned values show up at once. */
-public final class RenderSpec extends ParamSet<RenderParam> implements TrainRenderRecord {
+public final class RenderSpec extends ParamSet<RenderParam> implements ITrainRenderRecord {
 
     private final ModelBase model;
     private final String texture;
-    private Class<? extends AbstractTrains> entityClass;
+    private TrainSpec train;
 
     private final ParticleSpec smoke = new ParticleSpec("smoke");
     private final ParticleSpec explosion = new ParticleSpec("explosion");
-    private boolean smokeOnSlopes;
+    private final SubTrainRenderRecord particles = new LiveParticles(smoke, explosion);
 
     private float[] offset;
     private float[] rotate;
@@ -39,8 +41,8 @@ public final class RenderSpec extends ParamSet<RenderParam> implements TrainRend
         return new RenderSpec(model, texture);
     }
 
-    RenderSpec forEntity(Class<? extends AbstractTrains> entityClass) {
-        this.entityClass = entityClass;
+    RenderSpec forTrain(TrainSpec train) {
+        this.train = train;
         return this;
     }
 
@@ -77,11 +79,6 @@ public final class RenderSpec extends ParamSet<RenderParam> implements TrainRend
     /** A point in blocks from the middle of the train: forward, up, sideways. */
     public static double[] at(double x, double y, double z) {
         return new double[]{x, y, z};
-    }
-
-    public RenderSpec smokeOnSlopes() {
-        smokeOnSlopes = true;
-        return this;
     }
 
     private RenderSpec with(RenderParam param, double value) {
@@ -121,7 +118,7 @@ public final class RenderSpec extends ParamSet<RenderParam> implements TrainRend
 
     @Override
     public Class<? extends AbstractTrains> getEntityClass() {
-        return entityClass;
+        return train.getEntityClass();
     }
 
     @Override
@@ -130,7 +127,8 @@ public final class RenderSpec extends ParamSet<RenderParam> implements TrainRend
     }
 
     @Override
-    public ResourceLocation getTextureFile(String livery) {
+    public ResourceLocation getTextureFile(String color) {
+        String livery = Liveries.nameOf(train, AbstractTrains.getColorFromString(color));
         return new ResourceLocation(Ctyrk4AddonInfo.resourceLocation,
                 Ctyrk4AddonInfo.trainsPrefix + texture.replace("*", livery) + ".png");
     }
@@ -151,47 +149,18 @@ public final class RenderSpec extends ParamSet<RenderParam> implements TrainRend
     }
 
     @Override
-    public boolean hasSmoke() {
-        return smoke.isEnabled();
+    public String GetModID() {
+        return Ctyrk4AddonInfo.modID;
     }
 
     @Override
-    public boolean hasSmokeOnSlopes() {
-        return smokeOnSlopes;
+    public String getTexturePrefix() {
+        return texture.replace("*", "");
     }
 
+    /** The same for all skins. */
     @Override
-    public String getSmokeType() {
-        return smoke.getType();
-    }
-
-    @Override
-    public int getSmokeIterations() {
-        return smoke.getAmount();
-    }
-
-    @Override
-    public ArrayList<double[]> getSmokeFX() {
-        return smoke.getPoints();
-    }
-
-    @Override
-    public boolean hasExplosion() {
-        return explosion.isEnabled();
-    }
-
-    @Override
-    public String getExplosionType() {
-        return explosion.getType();
-    }
-
-    @Override
-    public int getExplosionFXIterations() {
-        return explosion.getAmount();
-    }
-
-    @Override
-    public ArrayList<double[]> getExplosionFX() {
-        return explosion.getPoints();
+    public SubTrainRenderRecord getSubTrainRenderRecord(short skin) {
+        return particles;
     }
 }

@@ -7,7 +7,7 @@ import cpw.mods.fml.common.gameevent.InputEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cz.ctyrkaten.train.common.library.Ctyrk4EnumTrains;
 import cz.ctyrkaten.train.dev.LiveTrains;
-import cz.ctyrkaten.train.dev.TuneMessage;
+import cz.ctyrkaten.train.dev.TrainChange;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.entity.Entity;
@@ -25,7 +25,7 @@ public final class DevClient {
     private static final double SEARCH_RADIUS = 16;
     private static final KeyBinding OPEN_TUNER = new KeyBinding("Tune train constants", Keyboard.KEY_F9, "Ctyrk4 dev tools");
 
-    private static final Queue<TuneMessage> QUEUE = new ConcurrentLinkedQueue<TuneMessage>();
+    private static final Queue<TrainChange> QUEUE = new ConcurrentLinkedQueue<TrainChange>();
 
     private DevClient() {
     }
@@ -35,17 +35,17 @@ public final class DevClient {
         FMLCommonHandler.instance().bus().register(new DevClient());
     }
 
-    public static void enqueue(TuneMessage message) {
-        QUEUE.add(message);
+    public static void enqueue(TrainChange change) {
+        QUEUE.add(change);
     }
 
     @SubscribeEvent
     public void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.START) return;
-        TuneMessage message;
-        while ((message = QUEUE.poll()) != null) {
-            if (message.apply()) {
-                LiveTrains.refresh(Minecraft.getMinecraft().theWorld, message.getSpec());
+        TrainChange change;
+        while ((change = QUEUE.poll()) != null) {
+            if (change.apply()) {
+                LiveTrains.refresh(Minecraft.getMinecraft().theWorld, change.getSpec());
             }
         }
     }

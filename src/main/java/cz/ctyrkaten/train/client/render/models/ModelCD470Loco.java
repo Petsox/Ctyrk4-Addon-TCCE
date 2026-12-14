@@ -15,11 +15,11 @@ import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 import cz.ctyrkaten.train.common.library.Ctyrk4AddonInfo;
 import train.common.api.AbstractTrains;
-import fexcraft.tmt.slim.ModelConverter;
-import fexcraft.tmt.slim.ModelRendererTurbo;
-import fexcraft.tmt.slim.Tessellator;
-import train.client.render.models.Modelrenfebogie;
-import train.common.core.util.DepreciatedUtil;
+import tmt.ModelConverter;
+import tmt.ModelRendererTurbo;
+import tmt.Tessellator;
+import cz.ctyrkaten.train.client.render.models.tcce.Modelrenfebogie;
+import cz.ctyrkaten.train.common.library.Liveries;
 
 public class ModelCD470Loco extends ModelConverter //Same as Filename
 {
@@ -1688,7 +1688,7 @@ public class ModelCD470Loco extends ModelConverter //Same as Filename
 		}
 
 
-		if(entity instanceof AbstractTrains && DepreciatedUtil.getColorFromString(((AbstractTrains) entity).getColor())==3455){
+		if(entity instanceof AbstractTrains && Liveries.colorOf((AbstractTrains) entity)==3455){
 			Tessellator.bindTexture(new ResourceLocation(Ctyrk4AddonInfo.resourceLocation, "textures/trains/CD_x7x_bogie.png"));
 		} else {
 			Tessellator.bindTexture(new ResourceLocation(Ctyrk4AddonInfo.resourceLocation, "textures/trains/CD_x7x_bogie.png"));

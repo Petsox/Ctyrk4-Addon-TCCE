@@ -1,6 +1,7 @@
 package cz.ctyrkaten.train.client.render;
 
 import cz.ctyrkaten.train.client.render.models.*;
+import cz.ctyrkaten.train.client.render.models.tcce.*;
 import cz.ctyrkaten.train.common.library.Ctyrk4EnumTrains;
 
 import static cz.ctyrkaten.train.client.render.RenderSpec.at;
@@ -24,7 +25,7 @@ public enum Ctyrk4RenderEnum {
     PASSENGER_CDDS(model(new ModelCDDS(), "CD_Ds_*").offset(-1, 0.15, -0.05).rotate(0, 180, 180).scale(0.9, 1, 0.9)),
     PASSENGER_CDWRMZ(model(new ModelCDWRMZ(), "CD_WRMz_*").offset(1.55, 0.15, -0.6).rotate(0, 180, 180).scale(0.9, 1, 0.9)),
     PROPAGANDA_CZECH(model(new train.client.render.models.ModelPropagandaCar(), "propaganda_Czech_*").offset(1.1, 0.2, -0.1).rotate(0, 180, 180)),
-    PASSENGER_CDBDTN(model(new train.client.render.models.ModelBR_MK2F_Coach(), "CD_Bdtn_*").offset(0.5, 0, 0).rotate(0, 180, 180).scale(1.4, 1, 1)),
+    PASSENGER_CDBDTN(model(new ModelBR_MK2F_Coach(), "CD_Bdtn_*").offset(0.5, 0, 0).rotate(0, 180, 180).scale(1.4, 1, 1)),
     PROPAGANDA_CTYRK4(model(new train.client.render.models.ModelPropagandaCar(), "propaganda_Ctyrk4_*").offset(1.1, 0.2, -0.1).rotate(0, 180, 180)),
     TENDER_CSD387(model(new ModelCSD387Tender(), "CSD387_tender_*").offset(0, -0.42, 0)),
     LOCO_CD742(model(new ModelGP40(), "cd742_*").offset(-0.8, 0.75, 0).rotate(180, 180, 0).scale(0.8, 0.8, 0.8)
@@ -36,7 +37,7 @@ public enum Ctyrk4RenderEnum {
     LOCO_CD720(model(new ModelCD720(), "CD720_*").offset(-1.1, 0.15, 0).rotate(0, 180, 180)
             .smoke("smoke", 4, at(1.9, 1.45, -0.16), at(1.9, 1.45, 0.16))),
     LOCO_CD151(model(new ModelLocoCD151(), "CD151_*").offset(-2, 0.18, 0).rotate(0, 180, 180).scale(0.9, 1, 0.9)),
-    LOCO_ARR845(model(new train.client.render.models.ModelClass175(), "ARR845_*").offset(-2.25, -0.127, 0).rotate(0, 180, 180)
+    LOCO_ARR845(model(new ModelClass175(), "ARR845_*").offset(-2.25, -0.127, 0).rotate(0, 180, 180)
             .smoke("smoke", 1)),
     LOCO_ZSSK350(model(new ModelZSSK350(), "ZSSK350_*").offset(-2, 0.18, 0).rotate(0, 180, 180).scale(0.9, 1, 0.9)),
     LOCO_ZSSK361(model(new ModelZSSK362(), "ZSSK361_*").offset(-2.125, 0.18, 0).rotate(0, 180, 180).scale(0.9, 1, 0.9)),
@@ -56,7 +57,7 @@ public enum Ctyrk4RenderEnum {
     LOCO_CSD387(model(new ModelCSD387Locomotive(), "CSD387_engine_*").offset(0, -0.44, 0)
             .smoke("largesmoke", 3, at(5, 1.75, 0)).explosion("explode", 2, at(5.2, -0.2, 0.8))),
     LOCO_U57(model(new ModelLocoU57(), "locoU57").offset(0, -0.5, 0).rotate(180, 270, 180).scale(0.9, 0.9, 0.9)
-            .smoke("largesmoke", 3, at(3.55, 1.5, 0)).smokeOnSlopes().explosion("explode", 2, at(3.2, -0.5, 0.6))),
+            .smoke("largesmoke", 3, at(3.55, 1.5, 0)).explosion("explode", 2, at(3.2, -0.5, 0.6))),
     TENDER_U57(model(new U57TenderModel(), "tenderU57").offset(0, -0.5, 0).rotate(0, 90, 0).scale(0.9, 0.9, 0.9)),
     LOCO_M1(model(new ModelM1end(), "M1_*").offset(-1.9, 0.15, 0).rotate(0, 180, 180)),
     PASSENGER_M1(model(new ModelM1middle(), "M1_*").offset(-0.3, 0.15, 0).rotate(0, 180, 180)),
@@ -76,7 +77,7 @@ public enum Ctyrk4RenderEnum {
     LOCO_8171M(model(new Model8171MLoco(), "8171M_*").offset(-1.9, 0.1, 0).rotate(0, 180, 180)),
     PASSENGER_8171M_MID(model(new Model8171MCoach(), "8171M_*").offset(0, 0.1, 0).rotate(0, 180, 180)),
     PASSENGER_8171M_REAR(model(new Model8171MTail(), "8171M_*").offset(0, 0.1, 0).rotate(0, 0, 180)),
-    LOCO_CD383(model(new train.client.render.models.ModelNMBS_HLE_18(), "CD383_*").offset(-1.5, 0.05, 0).rotate(0, 180, 180)),
+    LOCO_CD383(model(new ModelNMBS_HLE_18(), "CD383_*").offset(-1.5, 0.05, 0).rotate(0, 180, 180)),
     LOCO_ZSSK383(model(new ModelZSSK383(), "ZSSK383_*").offset(-1.5, 0.05, 0).rotate(0, 180, 180)),
     LOCO_CD814(model(new ModelCD814(), "cd814_*").offset(-0.8, 0.15, 0).rotate(0, 180, 180)),
     LOCO_CD914(model(new ModelCD914(), "cd_914_*").offset(-0.8, 0.15, 0).rotate(0, 180, 180)),
@@ -95,11 +96,11 @@ public enum Ctyrk4RenderEnum {
     LOCO_CD651(model(new ModelCD651(), "CD651_*").offset(-3.7, 0.3, 0).rotate(0, 180, 180).scale(1.2, 1.1, 1.1)),
     PASSENGER_CD652(model(new ModelCD652(), "CD652_*").offset(-1.3, 0.3, 0).rotate(0, 180, 180).scale(1.2, 1.1, 1.1)),
     LOCO_ZSSK812(model(new ModelZSSK812(), "ZSSK812_*").offset(-0.8, 0.15, 0).rotate(0, 180, 180)),
-    LOCO_CDBFHPVEE295(model(new train.client.render.models.ModelClass321(), "CDBfhpvee295_*").offset(-1.5, -0.45, 0).rotate(0, 180, 180)),
-    PASSENGER_CDBDMTEE(model(new train.client.render.models.ModelClass321Coach(), "Bdmtee_*").offset(0.6, -0.455, 0).rotate(0, 180, 180)),
-    LOCO_CD680(model(new train.client.render.models.ModelClass390Front(), "CD680_loco_*").offset(-2.3, 0, 0).rotate(0, 180, 180)),
-    PASSENGER_CD680(model(new train.client.render.models.ModelClass390Coach(), "CD680_coach_*").offset(0, 0, 0).rotate(0, 180, 180)),
-    CABOOSE_CD680(model(new train.client.render.models.ModelClass390Panto(), "CD680_tail_*").offset(0, 0, 0).rotate(0, 180, 180)),
+    LOCO_CDBFHPVEE295(model(new ModelClass321(), "CDBfhpvee295_*").offset(-1.5, -0.45, 0).rotate(0, 180, 180)),
+    PASSENGER_CDBDMTEE(model(new ModelClass321Coach(), "Bdmtee_*").offset(0.6, -0.455, 0).rotate(0, 180, 180)),
+    LOCO_CD680(model(new ModelClass390Front(), "CD680_loco_*").offset(-2.3, 0, 0).rotate(0, 180, 180)),
+    PASSENGER_CD680(model(new ModelClass390Coach(), "CD680_coach_*").offset(0, 0, 0).rotate(0, 180, 180)),
+    CABOOSE_CD680(model(new ModelClass390Panto(), "CD680_tail_*").offset(0, 0, 0).rotate(0, 180, 180)),
     LOCO_CD715(model(new ModelCD715(), "CD715").offset(-0.75, -0.44, 0)
             .smoke("smoke", 4, at(0.75, 1.7, 0))),
     FREIGHT_CDZAS30(model(new ModelCDZAS30(), "CD_ZAS30_*").offset(0, -0.44, 0)),
@@ -108,7 +109,7 @@ public enum Ctyrk4RenderEnum {
     PASSENGER_NPPLEKS(model(new ModelNPPLEKS(), "NPPLEKS_*").offset(0, -0.44, 0)),
     FREIGHT_CDES11(model(new ModelCDES11(), "CDES11_*").offset(0, -0.44, 0)),
     LOCO_CSD464(model(new ModelCSD464(), "CSD464_*").offset(-1.5, 0.2, 0).rotate(0, 180, 180)
-            .smoke("largesmoke", 5, at(3.05, 1.25, 0)).smokeOnSlopes().explosion("explode", 3, at(2.9, 0, 0.75))),
+            .smoke("largesmoke", 5, at(3.05, 1.25, 0)).explosion("explode", 3, at(2.9, 0, 0.75))),
     LOCO_T4(model(new ModelT4(), "T4_*").offset(-1.25, 0.2, 0).rotate(0, 180, 180)),
     LOCO_CD954(model(new ModelCD954(), "CD954_*").offset(-1, 0.15, -0.68).rotate(0, 180, 180)),
     LOCO_A16(model(new ModelA16Loco(), "A16_*").offset(-4, 0.1, 0).rotate(180, 180, 0)
@@ -135,9 +136,9 @@ public enum Ctyrk4RenderEnum {
     PASSENGER_CSDBDA(model(new ModelCDB249(), "CSD_Bda_*").offset(1.55, 0.15, -0.6).rotate(0, 180, 180).scale(0.9, 1, 0.9)),
     PASSENGER_CSDWR(model(new ModelCDB249(), "CSD_WR_*").offset(1.55, 0.15, -0.6).rotate(0, 180, 180).scale(0.9, 1, 0.9)),
     LOCO_CD1216(model(new train.client.render.models.BR185_EngineModel(), "CD1216_Loco_*").offset(-2, 0.1, 0).rotate(0, 180, 180)),
-    PASSENGER_CDBMPZ1(model(new train.client.render.models.ModelBR_MK4_Coach(), "CD_Bmpz_*").offset(0.2, 0, 0).rotate(0, 180, 180)),
-    PASSENGER_CDARBMPZ(model(new train.client.render.models.ModelBR_MK4_Buffet(), "CD_ARbmpz_*").offset(0.22, 0, 0).rotate(0, 180, 180)),
-    LOCO_CDAFMPZ(model(new train.client.render.models.ModelClass321(), "CD_Afmpz_*").offset(-1.2, -0.455, 0).rotate(0, 180, 180)),
+    PASSENGER_CDBMPZ1(model(new ModelBR_MK4_Coach(), "CD_Bmpz_*").offset(0.2, 0, 0).rotate(0, 180, 180)),
+    PASSENGER_CDARBMPZ(model(new ModelBR_MK4_Buffet(), "CD_ARbmpz_*").offset(0.22, 0, 0).rotate(0, 180, 180)),
+    LOCO_CDAFMPZ(model(new ModelClass321(), "CD_Afmpz_*").offset(-1.2, -0.455, 0).rotate(0, 180, 180)),
     PASSENGER_OBB(model(new ModelCDB249(), "OBB_*").offset(1.55, 0.15, -0.6).rotate(0, 180, 180).scale(0.9, 1, 0.9)),
     LOCO_CD163(model(new ModelLocoCD151(), "CD163_*").offset(-2.125, 0.18, 0).rotate(0, 180, 180).scale(0.9, 1, 0.9)),
     LOCO_CD162(model(new ModelCD362(), "CD162_*").offset(-2.125, 0.18, 0).rotate(0, 180, 180).scale(0.9, 1, 0.9)),
@@ -162,29 +163,29 @@ public enum Ctyrk4RenderEnum {
     PASSENGER_CDBBMPZ(model(new ModelComfortJet(), "CD_BBMPZ_*").offset(1.55, 0.15, -0.6).rotate(0, 180, 180).scale(0.9, 1, 0.9)),
     PASSENGER_APM1990(model(new ModelCDB249(), "APM1990_*").offset(1.55, 0.15, -0.6).rotate(0, 180, 180).scale(0.9, 1, 0.9)),
     PASSENGER_ORIENT(model(new ModelCDB249(), "ORIENT_*").offset(1.55, 0.15, -0.6).rotate(0, 180, 180).scale(0.9, 1, 0.9)),
-    LOCO_DUEWAG_GT6ZR(model(new train.client.render.models.ModelDuewagGT6ZRLoco(), "Duewag_GT6_*").offset(-0.85, 0.2, 0).rotate(0, 180, 180)),
-    TAIL_DUEWAG_GT6ZR(model(new train.client.render.models.ModelDuewagGT6ZRTail(), "Duewag_GT6_*").offset(-0.85, 0.2, 0).rotate(0, 180, 180)),
-    LOCO_SPAWN_TRAM(model(new train.client.render.models.ModelB80C_A(), "SpawnTram_*").offset(-1.25, 0.15, 0).rotate(0, 180, 180)),
-    TAIL_SPAWN_TRAM(model(new train.client.render.models.ModelB80C_B(), "SpawnTram2_*").offset(-1.25, 0.15, 0).rotate(0, 180, 180)),
+    LOCO_DUEWAG_GT6ZR(model(new ModelDuewagGT6ZRLoco(), "Duewag_GT6_*").offset(-0.85, 0.2, 0).rotate(0, 180, 180)),
+    TAIL_DUEWAG_GT6ZR(model(new ModelDuewagGT6ZRTail(), "Duewag_GT6_*").offset(-0.85, 0.2, 0).rotate(0, 180, 180)),
+    LOCO_SPAWN_TRAM(model(new ModelB80C_A(), "SpawnTram_*").offset(-1.25, 0.15, 0).rotate(0, 180, 180)),
+    TAIL_SPAWN_TRAM(model(new ModelB80C_B(), "SpawnTram2_*").offset(-1.25, 0.15, 0).rotate(0, 180, 180)),
     LOCO_CD770(model(new ModelCD770(), "CD770_*").offset(-2.4, 0.1, 0).rotate(0, 180, 180).scale(0.8, 1, 0.9)
             .smoke("smoke", 5, at(1.4, 1.3, 0))),
     LOCO_CD844(model(new ModelCD844(), "CD844_*").offset(-2.5, -0.1, 0.03).rotate(0, 180, 180)),
-    LOCO_HP(model(new train.client.render.models.ModelBR_Britannia_Class(), "HP_LOCO_*").offset(-2.3, -0.05, 0).rotate(0, 180, 180)
-            .smoke("largesmoke", 3, at(3.78, 1.4, 0)).smokeOnSlopes().explosion("explode", 2, at(4.1, 0.05, 0.65))),
-    TENDER_HP(model(new train.client.render.models.ModelBR1_Tender(), "HP_TENDER_*").offset(0, -0.01, 0).rotate(0, 180, 180)),
-    COACH_HP(model(new train.client.render.models.ModelBR_Mk1_TSO(), "HP_COACH_*").offset(0, 0, 0).rotate(0, 180, 180)),
+    LOCO_HP(model(new ModelBR_Britannia_Class(), "HP_LOCO_*").offset(-2.3, -0.05, 0).rotate(0, 180, 180)
+            .smoke("largesmoke", 3, at(3.78, 1.4, 0)).explosion("explode", 2, at(4.1, 0.05, 0.65))),
+    TENDER_HP(model(new ModelBR1_Tender(), "HP_TENDER_*").offset(0, -0.01, 0).rotate(0, 180, 180)),
+    COACH_HP(model(new ModelBR_Mk1_TSO(), "HP_COACH_*").offset(0, 0, 0).rotate(0, 180, 180)),
     //LOCO_CD169(model(new ModelCD169(), "CD169_*").offset(-1.5, 0.05, 0).rotate(0, 180, 180)),
     //LOCO_CSD534(model(new ModelCSD534(), "CSD534_*").offset(-3.5, 1.05, 0.69).rotate(0, 180, 180)
-    //        .smoke("largesmoke", 10, at(3, 1.5, 0)).smokeOnSlopes().explosion("explode", 3, at(2.9, -0.25, 0.75))),
+    //        .smoke("largesmoke", 10, at(3, 1.5, 0)).explosion("explode", 3, at(2.9, -0.25, 0.75))),
     //LOCO_CSD555(model(new ModelCSD555(), "CSD555_*").offset(-4.75, 1.05, 0.69).rotate(0, 180, 180)
-    //        .smoke("largesmoke", 3, at(4.25, 1.5, 0)).smokeOnSlopes().explosion("explode", 3, at(4, -0.2, 0.75))),
+    //        .smoke("largesmoke", 3, at(4.25, 1.5, 0)).explosion("explode", 3, at(4, -0.2, 0.75))),
     //TENDER_CSD555(model(new ModelTenderCSD555(), "CSDTender555_*").offset(-6, 1.05, 0.69).rotate(0, 180, 180)),
     ;
 
     private final RenderSpec spec;
 
     Ctyrk4RenderEnum(RenderSpec spec) {
-        this.spec = spec.forEntity(Ctyrk4EnumTrains.valueOf(name()).getSpec().getEntityClass());
+        this.spec = spec.forTrain(Ctyrk4EnumTrains.valueOf(name()).getSpec());
     }
 
     public RenderSpec getSpec() {

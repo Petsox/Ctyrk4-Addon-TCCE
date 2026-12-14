@@ -1,15 +1,14 @@
 //FMT-Marker TiM-1.0
 package cz.ctyrkaten.train.client.render.models;
 
-import fexcraft.fvtm.RollingStockModel;
-import fexcraft.fvtm.TurboList;
-import fexcraft.tmt.slim.ModelRendererTurbo;
+import tmt.FVTMFormatBase;
+import tmt.ModelRendererTurbo;
 
 /** This file was exported via the TiM Exporter V1.0 of<br>
  *  FMT (Fex's Modelling Toolbox) v.2.7.3 &copy; 2023 - Fexcraft.net<br>
  *  All rights reserved. For this Model's License contact the Author/Creator.
  */
-public class ModelSDHigh extends RollingStockModel {
+public class ModelSDHigh extends FVTMFormatBase {
 
 	public ModelSDHigh(){
 		super();

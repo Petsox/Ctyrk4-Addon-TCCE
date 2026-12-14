@@ -1,6 +1,6 @@
 package cz.ctyrkaten.train.common.core;
 
-import cz.ctyrkaten.train.dev.TuneMessage;
+import cz.ctyrkaten.train.dev.TrainChange;
 
 public class CommonProxy {
 
@@ -10,6 +10,6 @@ public class CommonProxy {
     public void registerDevTools() {
     }
 
-    public void enqueueTuning(TuneMessage message) {
+    public void enqueueChange(TrainChange change) {
     }
 }

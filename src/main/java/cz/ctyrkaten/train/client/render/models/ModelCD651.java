@@ -9,8 +9,8 @@
 
 package cz.ctyrkaten.train.client.render.models;
 
-import fexcraft.tmt.slim.ModelConverter;
-import fexcraft.tmt.slim.ModelRendererTurbo;
+import tmt.ModelConverter;
+import tmt.ModelRendererTurbo;
 
 public class ModelCD651 extends ModelConverter //Same as Filename
 {

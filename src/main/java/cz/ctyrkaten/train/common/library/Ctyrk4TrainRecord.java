@@ -2,30 +2,34 @@ package cz.ctyrkaten.train.common.library;
 
 import cz.ctyrkaten.train.common.spec.TrainParam;
 import cz.ctyrkaten.train.common.spec.TrainSpec;
-import net.minecraft.entity.Entity;
 import net.minecraft.item.Item;
-import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.world.World;
-import train.common.api.AbstractTrains;
-import train.common.api.TrainRecord;
+import train.common.library.register.ITrainRecord;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Locale;
 
-/** Presents a {@link TrainSpec} to Traincraft. Reads through to the spec, so tuned values apply at once. */
-public class Ctyrk4TrainRecord extends TrainRecord {
-
-    private static final String TOOLTIP = "Pack: " + EnumChatFormatting.YELLOW + "Ctyrk4 Pack"
-            + EnumChatFormatting.GOLD + EnumChatFormatting.BOLD + "  -Petsox";
+/** Presents a {@link TrainSpec} to FoxTC. Reads through to the spec, so tuned values apply at once. */
+public class Ctyrk4TrainRecord implements ITrainRecord {
 
     private final TrainSpec spec;
+    private final int[] colors;
 
     public Ctyrk4TrainRecord(TrainSpec spec) {
         this.spec = spec;
+        // even a train with a single texture needs one
+        colors = new int[Math.max(1, spec.getLiveries().size())];
+        for (int i = 0; i < colors.length; i++) {
+            colors[i] = i;
+        }
+    }
+
+    /** Name FoxTC looks for light configurations under. */
+    @Override
+    public String getStockId() {
+        return spec.getItemName().toLowerCase(Locale.ROOT);
     }
 
     @Override
-    public String getName() {
+    public String name() {
         return spec.getTrainId();
     }
 
@@ -89,10 +93,15 @@ public class Ctyrk4TrainRecord extends TrainRecord {
         return spec.getInt(TrainParam.TANK);
     }
 
-    /** Traincraft keeps the list and adds resource pack skins to it, so it needs its own copy. */
     @Override
-    public List<String> getColors() {
-        return new ArrayList<String>(spec.getLiveries());
+    public int getSecondaryTankCapacity() {
+        return 0;
+    }
+
+    /** See {@link Liveries}. */
+    @Override
+    public int[] getColors() {
+        return colors;
     }
 
     @Override
@@ -101,40 +110,23 @@ public class Ctyrk4TrainRecord extends TrainRecord {
     }
 
     @Override
-    @SuppressWarnings("unchecked")
-    public Class<Entity> getEntityClass() {
-        return (Class<Entity>) (Class<?>) spec.getEntityClass();
+    public Class<?> getEntityClass() {
+        return spec.getEntityClass();
+    }
+
+    /** Not used any more, FoxTC fits the previews by itself. */
+    @Override
+    public int getGuiRenderScale() {
+        return 18;
     }
 
     @Override
-    public String getAdditionnalTooltip() {
-        return spec.getTooltip() == null ? TOOLTIP : EnumChatFormatting.BOLD + spec.getTooltip();
+    public String[] getAdditionalTooltip() {
+        return spec.getTooltip() == null ? null : new String[]{spec.getTooltip()};
     }
 
     @Override
     public int getCargoCapacity() {
         return spec.getInt(TrainParam.CARGO);
-    }
-
-    @Override
-    public AbstractTrains getEntity(World world) {
-        try {
-            return spec.getEntityClass().getConstructor(World.class).newInstance(world);
-        } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException("Cannot create " + spec.getInternalName(), e);
-        }
-    }
-
-    @Override
-    public AbstractTrains getEntity(World world, double x, double y, double z) {
-        AbstractTrains train = getEntity(world);
-        train.setPosition(x, y + train.yOffset, z);
-        train.motionX = 0;
-        train.motionY = 0;
-        train.motionZ = 0;
-        train.prevPosX = x;
-        train.prevPosY = y;
-        train.prevPosZ = z;
-        return train;
     }
 }

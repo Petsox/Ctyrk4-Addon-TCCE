@@ -9,8 +9,8 @@
 
 package cz.ctyrkaten.train.client.render.models;
 
-import fexcraft.tmt.slim.ModelBase;
-import fexcraft.tmt.slim.ModelRendererTurbo;
+import tmt.ModelBase;
+import tmt.ModelRendererTurbo;
 import net.minecraft.entity.Entity;
 
 public class ModelCD151Bogie extends ModelBase

@@ -32,7 +32,6 @@ public class Ctyrk4_Addon_TCCE {
         tcAddonTab = new Ctyrk4CreativeTabTraincraftTrains("Ctyrk4 Addon for TrainCraft");
 
         Ctyrk4Registry.registerTrains();
-        Ctyrk4Registry.registerSounds();
         proxy.registerRenderers();
 
         if (DevTools.isDevEnvironment()) {

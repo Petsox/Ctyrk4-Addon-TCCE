@@ -151,24 +151,6 @@ final class ParticleRows {
         };
     }
 
-    private abstract static class ActionRow extends TunerRow {
-        private final String label;
-
-        ActionRow(String label) {
-            this.label = label;
-        }
-
-        @Override
-        String label() {
-            return label;
-        }
-
-        @Override
-        String text() {
-            return null;
-        }
-    }
-
     /** Emits from every point regardless of the engine, so that points can be placed on a parked train. */
     static void preview(EntityRollingStock train, RenderSpec spec) {
         emit(train, spec.getSmoke(), false);
@@ -187,7 +169,7 @@ final class ParticleRows {
         // the same angles the renderer uses
         boolean bogie = train.bogieLoco != null;
         float yaw = bogie ? 90 + train.rotationYawClientReal : train.renderYaw;
-        float pitch = bogie ? train.anglePitchClient : 0;
+        float pitch = bogie ? (float) train.anglePitchClient : 0;
         double[] offset = RenderRollingStock.rotatePointF(x, y, z, pitch, yaw);
         World world = train.worldObj;
         world.spawnParticle(type, train.posX + offset[0], train.posY + offset[1], train.posZ + offset[2], 0, 0, 0);

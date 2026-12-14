@@ -28,8 +28,8 @@ apply plugin: 'forge'
 apply plugin: 'idea'
 
 
-sourceCompatibility = targetCompatibility = "1.7"
-compileJava { sourceCompatibility = targetCompatibility = "1.7" }
+sourceCompatibility = targetCompatibility = "1.8"
+compileJava { sourceCompatibility = targetCompatibility = "1.8" }
 
 ext.configFile = file "build.properties"
 configFile.withReader {
@@ -45,7 +45,7 @@ configurations {
 
 version = config.modVersion.toString()
 group= "src.train" // http://maven.apache.org/guides/mini/guide-naming-conventions.html
-archivesBaseName = "Ctyrk4_Addon_TCCE"
+archivesBaseName = "Ctyrk4_Addon_FoxTC"
 
 minecraft {
     version = "1.7.10-10.13.4.1614-1.7.10"
@@ -106,7 +106,8 @@ dependencies {
 	compile "codechicken:CodeChickenLib:1.7.10-1.1.3.136:dev"
 	compile "codechicken:CodeChickenCore:1.7.10-1.0.4.35:dev"
 	compile "codechicken:NotEnoughItems:1.7.10-1.0.4.90:dev"
-    implementation "train:Traincraft-4.4.1_020-CE_7.1-dev"
+    // the -dev jar of https://github.com/bidahochi/Traincraft-5/releases goes into lib
+    implementation "train:Fox-Traincraft-3.3.2.3-dev"
 
     // quality of life line to simplify importing jars for experimental testing
     compile fileTree(dir: 'libs', include: ['*.jar'])
