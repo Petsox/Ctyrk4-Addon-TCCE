@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "stock": "tc_4ka_addon:minecart8171m_middle",
+  "lighting": {
+    "defaults": {
+      "fixtures": {}
+    }
+  },
+  "skins": {
+    "tc_4ka_addon:black": {},
+    "tc_4ka_addon:red": {}
+  }
+}

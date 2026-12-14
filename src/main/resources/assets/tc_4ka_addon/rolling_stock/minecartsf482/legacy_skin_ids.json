@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "legacyColors": {
+    "0": "tc_4ka_addon:black",
+    "1": "tc_4ka_addon:red",
+    "2": "tc_4ka_addon:green"
+  },
+  "stock": "tc_4ka_addon:minecartsf482"
+}

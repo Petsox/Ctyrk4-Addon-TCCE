@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "stock": "tc_4ka_addon:lococd1216",
+  "lighting": {
+    "defaults": {
+      "fixtures": {
+        "emerg": {
+          "enabled": false
+        },
+        "lampfront": {
+          "enabled": false
+        },
+        "lampfrontnose": {
+          "enabled": false
+        },
+        "lamprear": {
+          "enabled": false
+        },
+        "lamprearnose": {
+          "enabled": false
+        }
+      }
+    }
+  },
+  "skins": {
+    "tc_4ka_addon:black": {},
+    "tc_4ka_addon:red": {}
+  }
+}

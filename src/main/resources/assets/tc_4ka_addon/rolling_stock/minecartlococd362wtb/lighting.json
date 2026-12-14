@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "stock": "tc_4ka_addon:minecartlococd362wtb",
+  "lighting": {
+    "defaults": {
+      "fixtures": {}
+    }
+  },
+  "skins": {
+    "tc_4ka_addon:black": {}
+  }
+}

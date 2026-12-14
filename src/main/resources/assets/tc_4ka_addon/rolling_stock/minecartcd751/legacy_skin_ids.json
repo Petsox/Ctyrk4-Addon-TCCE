@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "legacyColors": {
+    "0": "tc_4ka_addon:black",
+    "1": "tc_4ka_addon:red",
+    "2": "tc_4ka_addon:green",
+    "3": "tc_4ka_addon:brown",
+    "4": "tc_4ka_addon:blue",
+    "5": "tc_4ka_addon:purple",
+    "6": "tc_4ka_addon:cyan",
+    "7": "tc_4ka_addon:lightgrey",
+    "8": "tc_4ka_addon:grey",
+    "9": "tc_4ka_addon:pink",
+    "10": "tc_4ka_addon:lime",
+    "11": "tc_4ka_addon:yellow"
+  },
+  "stock": "tc_4ka_addon:minecartcd751"
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "stock": "tc_4ka_addon:minecarta16loco",
+  "lighting": {
+    "defaults": {
+      "fixtures": {}
+    }
+  },
+  "skins": {
+    "tc_4ka_addon:black": {},
+    "tc_4ka_addon:red": {},
+    "tc_4ka_addon:green": {},
+    "tc_4ka_addon:brown": {},
+    "tc_4ka_addon:blue": {},
+    "tc_4ka_addon:purple": {},
+    "tc_4ka_addon:cyan": {},
+    "tc_4ka_addon:lightgrey": {},
+    "tc_4ka_addon:grey": {},
+    "tc_4ka_addon:pink": {},
+    "tc_4ka_addon:lime": {},
+    "tc_4ka_addon:yellow": {},
+    "tc_4ka_addon:lightblue": {},
+    "tc_4ka_addon:magenta": {}
+  }
+}

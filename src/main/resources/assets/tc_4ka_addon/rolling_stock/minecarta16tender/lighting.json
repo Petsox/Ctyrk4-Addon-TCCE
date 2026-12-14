@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "stock": "tc_4ka_addon:minecarta16tender",
+  "lighting": {
+    "defaults": {
+      "fixtures": {}
+    }
+  },
+  "skins": {
+    "tc_4ka_addon:black": {}
+  }
+}

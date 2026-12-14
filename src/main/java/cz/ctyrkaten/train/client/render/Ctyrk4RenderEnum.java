@@ -102,7 +102,7 @@ public enum Ctyrk4RenderEnum {
     PASSENGER_CD680(model(new ModelClass390Coach(), "CD680_coach_*").offset(0, 0, 0).rotate(0, 180, 180)),
     CABOOSE_CD680(model(new ModelClass390Panto(), "CD680_tail_*").offset(0, 0, 0).rotate(0, 180, 180)),
     LOCO_CD715(model(new ModelCD715(), "CD715").offset(-0.75, -0.44, 0)
-            .smoke("smoke", 4, at(0.75, 1.7, 0))),
+            .smoke("smoke", 4, at(1.05, 1.65, 0))),
     FREIGHT_CDZAS30(model(new ModelCDZAS30(), "CD_ZAS30_*").offset(0, -0.44, 0)),
     FREIGHT_CDNP(model(new ModelCDNP(), "CDNP_*").offset(0, -0.44, 0)),
     FREIGHT_CDKNS(model(new ModelCDKNS(), "CDKNS_*").offset(0, -0.44, 0)),

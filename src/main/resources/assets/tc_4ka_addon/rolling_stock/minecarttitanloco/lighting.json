@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "stock": "tc_4ka_addon:minecarttitanloco",
+  "lighting": {
+    "defaults": {
+      "fixtures": {}
+    }
+  },
+  "skins": {
+    "tc_4ka_addon:black": {},
+    "tc_4ka_addon:red": {},
+    "tc_4ka_addon:green": {},
+    "tc_4ka_addon:brown": {},
+    "tc_4ka_addon:blue": {},
+    "tc_4ka_addon:purple": {},
+    "tc_4ka_addon:cyan": {}
+  }
+}

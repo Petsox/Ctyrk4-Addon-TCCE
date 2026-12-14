@@ -23,13 +23,13 @@ public enum Ctyrk4EnumTrains {
             .liveries("Blue")
             .power(816).maxSpeed(111).mass(1.4).accel(0.7).brake(0.9)
             .fuelUse(10).heating(100).tank(8000)
-            .bogie(-5.2).coupling(0.8).rider(5.5, -0.1).railcar()),
+            .bogie(-5.2).coupling(0.8).rider(5.35, -0.15, -0.35).railcar()),
     LOCO_CD127(electric("locoElectricCD127", "Loco Electric CD 127", Ctyrk4EntityLocoElectricCD127.class)
             .item("minecartCD127", "CD_127_Loco")
             .liveries("Red", "Lime")
             .power(2978).maxSpeed(66).accel(0.9).brake(0.946)
             .fuelUse(15).heating(400)
-            .bogie(-1).coupling(1.2).rider(1.6, 0)),
+            .bogie(-1).coupling(1.2).rider(1.05, 0, 0)),
     MOTOR_CD127(freight("CD127Motor", "CD 127 Motor", Ctyrk4EntityCD127Motor.class)
             .item("minecartCD127Motor", "CD_127_Motor")
             .liveries("Red", "Lime")
@@ -84,97 +84,99 @@ public enum Ctyrk4EnumTrains {
             .liveries("Yellow", "White", "Blue", "Orange", "LightBlue", "Green", "Lime", "Red", "AWT_Yellow", "AWT_Orange")
             .power(1200).maxSpeed(91).accel(0.8).brake(0.966)
             .fuelUse(50).heating(250).tank(10000)
-            .bogie(-2.5).coupling(0.6).rider(0.4, -0.1)),
+            .bogie(-2.5).coupling(0.6).rider(0.4, -0.25, -0.45).seats(at(0.4, -0.3, 0.45))),
     LOCO_CD751(diesel("locoDieselCD751", "Loco Diesel CD 751", Ctyrk4EntityLocoDieselCD751.class)
             .item("minecartCD751", "CD_751")
             .liveries("Red-CD", "Red-Cargo", "Blue-CD", "Blue-Cargo", "Grey", "KZC", "Yellow-CD", "Yellow-Cargo", "Green", "Pruhy", "ZSSK", "Army")
             .power(1985).maxSpeed(101).accel(0.8).brake(0.97)
             .fuelUse(40).heating(100).tank(12000)
-            .bogie(-4.2).coupling(0.6).rider(4.1, 0.1)),
+            .bogie(-4.2).coupling(0.6).rider(4.3, 0.1, -0.3).seats(at(0, 0.1, 0.3))),
     LOCO_CD754(diesel("locoDieselCD754", "Loco Diesel CD 754", Ctyrk4EntityLocoDieselCD754.class)
             .item("minecartCD754", "CD_754")
             .liveries("Red", "Cyan", "Orange", "Green", "Yellow", "Jozko", "Lime", "Grey", "LightBlue", "CD-Cargo2", "Blue", "Bleskovka", "AWT", "Blue2")
             .power(1985).maxSpeed(101).accel(0.8).brake(0.97)
             .fuelUse(40).heating(100).tank(12000)
-            .bogie(-4.2).coupling(0.6).rider(4.1, 0.1)),
+            .bogie(-4.2).coupling(0.6).rider(4.1, 0.1, -0.25).seats(at(0, 0.1, 0.25))),
     LOCO_CD720(diesel("locoDieselCD720", "Loco Diesel CD 720", Ctyrk4EntityLocoDieselCD720.class)
             .item("minecartCD720", "CD_720")
             .liveries("Red", "Green", "Blue")
             .power(750).maxSpeed(61).accel(0.8).brake(0.97)
             .fuelUse(40).heating(100).tank(12000)
-            .bogie(-2.2).coupling(1.1).rider(-0.3, 0.15)),
+            .bogie(-2.2).coupling(1.1).rider(-0.35, 0.05, -0.5).seats(at(-0.35, 0.05, 0.5))),
     LOCO_CD151(electric("locoElectricCD151", "Loco Electric CD151", Ctyrk4EntityLocoElectricCD151.class)
             .item("minecartLocoCD151", "CD_151")
             .liveries("Blue", "Yellow", "Red", "Green", "Cyan", "Brown", "Orange", "Purple", "White", "Magenta", "LightBlue")
             .power(5438).maxSpeed(161).accel(0.7).brake(0.965)
             .fuelUse(10).heating(170).tank(6850)
-            .bogie(-4).coupling(0.475).rider(3.75, 0.3)),
+            .bogie(-4).coupling(0.475).rider(3.75, 0.3).seats(at(0, 0.3, 0.25))),
     LOCO_ARR845(diesel("ARR845", "Arriva 845", Ctyrk4EntityLocoDieselARR845.class)
             .item("minecartARR845", "ARR845")
             .liveries("Cyan", "LightBlue", "BR628.2", "PID")
             .power(286).maxSpeed(121).accel(0.85).brake(0.7)
             .fuelUse(10).heating(100).tank(15000)
-            .bogie(-4.5).coupling(0.8).rider(4.8, -0.1).railcar()),
+            .bogie(-4.5).coupling(0.8).rider(4.95, -0.25, 0.3).railcar().seats(at(0.25, -0.25, 0.3), at(0.25, -0.25, -0.3), at(1.25, -0.25, 0.3), at(1.25, -0.25, -0.3),
+                    at(2.25, -0.25, 0.3), at(2.25, -0.25, -0.3), at(3.25, -0.25, 0.3), at(3.25, -0.25, -0.3),
+                    at(4.25, -0.25, 0.3), at(4.25, -0.25, -0.3), at(4.9, -0.05, -0.3))),
     LOCO_ZSSK350(electric("locoElectricZSSK350", "Loco Electric ZSSK 350", Ctyrk4EntityLocoElectricZSSK350.class)
             .item("minecartLocoZSSK350", "ZSSK_350")
             .liveries("Red", "Blue", "Brown")
             .power(5438).maxSpeed(161).accel(0.7).brake(0.965)
             .fuelUse(10).heating(170).tank(6850)
-            .bogie(-4).coupling(0.475).rider(3.75, 0.3)),
+            .bogie(-4).coupling(0.475).rider(3.75, 0.25, -0.25).seats(at(0.2, 0.25, 0.25))),
     LOCO_ZSSK361(electric("locoElectricZSSK361", "Loco Electric ZSSK361", Ctyrk4EntityLocoElectricZSSK361.class)
             .item("minecartZSSK361", "ZSSK_361")
             .liveries("Red", "Blue")
             .power(4446).maxSpeed(161).accel(0.7).brake(0.965)
             .fuelUse(10).heating(170).tank(6850)
-            .bogie(-4.25).coupling(0.475).rider(3.75, 0.3)),
+            .bogie(-4.25).coupling(0.475).rider(3.85, 0.25, -0.25).seats(at(0.3, 0.25, 0.25))),
     LOCO_ZSSK362(electric("locoElectricZSSK362", "Loco Electric ZSSK362", Ctyrk4EntityLocoElectricZSSK362.class)
             .item("minecartZSSK362", "ZSSK_362")
             .liveries("ZSSK")
             .power(4446).maxSpeed(141).accel(0.7).brake(0.965)
             .fuelUse(10).heating(170).tank(6850)
-            .bogie(-4.25).coupling(0.475).rider(3.75, 0.3)),
+            .bogie(-4.25).coupling(0.475).rider(4.05, 0.1, -0.3).seats(at(0, 0.1, 0.3))),
     LOCO_ZSSK363(electric("locoElectricZSSK363", "Loco Electric ZSSK363", Ctyrk4EntityLocoElectricZSSK363.class)
             .item("minecartZSSK363", "ZSSK_363")
             .liveries("Blue")
             .power(4446).maxSpeed(121).accel(0.7).brake(0.965)
             .fuelUse(10).heating(170).tank(6850)
-            .bogie(-4.25).coupling(0.475).rider(3.75, 0.3)),
+            .bogie(-4.25).coupling(0.475).rider(4, 0.25, -0.25).seats(at(0.35, 0.25, 0.25))),
     LOCO_CD363(electric("locoElectricCD363", "Loco Electric CD363", Ctyrk4EntityLocoElectricCD363.class)
             .item("minecartLocoCD363", "CD_363")
             .liveries("Blue", "Red", "LightBlue", "362", "tpanterka", "Cargo", "RunCzech")
             .power(4446).maxSpeed(121).accel(0.7).brake(0.965)
             .fuelUse(10).heating(170).tank(6850)
-            .bogie(-4.25).coupling(0.475).rider(4, 0.2)),
+            .bogie(-4.25).coupling(0.475).rider(4.2, 0.1, -0.3).seats(at(0, 0.1, 0.3))),
     LOCO_CD230(electric("locoElectricCD230", "Loco Electric CD230", Ctyrk4EntityLocoElectricCD230.class)
             .item("minecartLocoCD230", "CD_230")
             .liveries("Red", "Blue", "Blue2")
             .power(4446).maxSpeed(121).accel(0.7).brake(0.965)
             .fuelUse(10).heating(170).tank(6850)
-            .bogie(-5.25).coupling(0.475).rider(4.75, 0.1)),
+            .bogie(-5.25).coupling(0.475).rider(4.8, 0, -0.3)),
     LOCO_CD242(electric("locoCD242", "Loco Electric CD 242", Ctyrk4EntityLocoElectricCD242.class)
             .item("locoCD242", "CD_242")
             .liveries("Blue", "Grey", "Brown", "Green", "Red", "LightBlue")
             .power(4188).maxSpeed(121).accel(0.66).brake(0.96)
             .fuelUse(8).heating(170).tank(8000)
-            .bogie(-3.8).coupling(1).rider(3.75, 0.1)),
+            .bogie(-3.8).coupling(1).rider(3.85, 0.1, -0.2).seats(at(-0.15, 0.1, 0.2))),
     LOCO_CD100(electric("locoCD100", "Loco Electric CD 100", Ctyrk4EntityLocoElectricCD100.class)
             .item("locoCD100", "CD_100")
             .liveries("Green")
             .power(4188).maxSpeed(51).accel(0.66).brake(0.96)
             .fuelUse(8).heating(170).tank(8000)
-            .bogie(-3.8).coupling(1).rider(3.75, 0.1)),
+            .bogie(-3.8).coupling(1).rider(3.9, 0.1, -0.25).seats(at(-0.2, 0.1, 0.25))),
     LOCO_CD140(electric("locoCD140", "Loco Electric CD 140", Ctyrk4EntityLocoElectricCD140.class)
             .item("locoCD140", "CD_140")
             .liveries("Green", "Blue", "LightBlue")
             .power(4188).maxSpeed(121).accel(0.66).brake(0.96)
             .fuelUse(8).heating(170).tank(8000)
-            .bogie(-3.8).coupling(1).rider(3.75, 0.1)),
+            .bogie(-3.8).coupling(1).rider(3.9, 0.1, -0.25).seats(at(-0.2, 0.1, 0.3))),
     LOCO_CD111(electric("locoCD111", "Loco Electric CD 111", Ctyrk4EntityLocoElectricCD111.class)
             .item("locoCD111", "CD_111")
             .liveries("Blue", "Orange", "Orange2", "Green", "Green2", "Red", "Yellow", "Najbrt", "Najbrt2", "Najbrt3", "CargoRed", "Army")
             .power(1186).maxSpeed(81).accel(0.66).brake(0.96)
             .fuelUse(8).heating(170).tank(8000)
-            .bogie(-2.35).coupling(1).rider(1.3, 0.05)),
+            .bogie(-2.35).coupling(1).rider(1.4, 0, -0.2)),
     //LOCO_CD714(diesel("CD714", "CD 714", Ctyrk4EntityLocoDieselCD714.class)
     //        .item("minecartCD714", "CD_714")
     //        .liveries("Red")
@@ -186,30 +188,30 @@ public enum Ctyrk4EnumTrains {
             .liveries("Red")
             .power(6390).maxSpeed(141).accel(0.66).brake(0.96)
             .fuelUse(8).heating(170).tank(8000)
-            .bogie(-3.8).coupling(1).rider(3.75, 0.1)),
+            .bogie(-3.8).coupling(1).rider(3.85, 0.1, -0.25).seats(at(-0.15, 0.1, 0.25))),
     LOCO_ZSSK131(electric("locoZSSK131", "Loco Electric ZSSK 131", Ctyrk4EntityLocoElectricZSSK131.class)
             .item("minecartZSSK131", "ZSSK_131")
             .liveries("Green")
             .power(3046).maxSpeed(101).accel(1.1).brake(0.956)
             .fuelUse(8).heating(400)
-            .bogie(-2.3).coupling(0.6).rider(2.2, 0.2)),
+            .bogie(-2.3).coupling(0.6).rider(2.2, 0.1, -0.3)),
     LOCO_ZSSKC131(electric("locoZSSKC131", "Loco Electric ZSSKC 131", Ctyrk4EntityLocoElectricZSSKC131.class)
             .item("minecartZSSKC131", "ZSSK_131")
             .liveries("Green")
             .power(3046).maxSpeed(101).accel(1.1).brake(0.956)
             .fuelUse(8).heating(400)
-            .bogie(-3.95).coupling(0.6).rider(4.05, 0)),
+            .bogie(-3.95).coupling(0.6).rider(4.05, -0.15, -0.3)),
     LOCO_CSD387(steam("locoSteamCSD387", "CSD 387", Ctyrk4EntityLocoSteamCSD387.class)
             .item("minecartCSD387", "CSD387")
             .liveries("Black", "Green")
             .power(2102).maxSpeed(111).accel(0.7).brake(0.97)
             .fuelUse(60).waterUse(180).heating(160).tank(10000)
-            .bogie(-5.66).coupling(0.5).rider(0, 0.36)),
+            .bogie(-5.66).coupling(0.5).rider(0.15, 0.31, -0.5).seats(at(0.15, 0.31, 0.5))),
     LOCO_U57(steam("locoSteamU57", "Loco U57", Ctyrk4EntityLocoSteamU57.class)
             .item("minecartLocoSteamU57", "LocoU57Icon")
             .power(800).maxSpeed(31).accel(1).brake(0.968)
             .fuelUse(60).waterUse(160).heating(150).tank(5000)
-            .bogie(-1.5).coupling(0.39).rider(-0.5, 0.15)),
+            .bogie(-1.5).coupling(0.39).rider(-0.3, 0.3, -0.4).seats(at(-0.3, 0.3, 0.4))),
     TENDER_U57(tender("tenderU57", "Tender U57", Ctyrk4EntityTenderU57.class)
             .item("minecartTenderU57", "TenderU57Icon")
             .mass(0.5).tank(10000).coupling(1.85)),
@@ -218,7 +220,7 @@ public enum Ctyrk4EnumTrains {
             .liveries("Red")
             .power(770).maxSpeed(91).accel(1.4).brake(0.98)
             .fuelUse(3).heating(230)
-            .bogie(-3.1).coupling(0.7).rider(3.85, 0).railcar()),
+            .bogie(-3.1).coupling(0.7).rider(3.9, -0.2, 0.1).railcar()),
     PASSENGER_M1(passenger("passengerM1Coach", "Passenger M1 Coach", Ctyrk4EntityPassengerM1Coach.class)
             .item("minecartM1Coach", "M1Coach")
             .liveries("Red")
@@ -232,7 +234,7 @@ public enum Ctyrk4EnumTrains {
             .liveries("White", "Blue", "Grey")
             .power(2719).maxSpeed(141).accel(1.4).brake(0.98)
             .fuelUse(3).heating(230)
-            .bogie(-4).coupling(0.7).rider(4.2, 0).railcar()),
+            .bogie(-4).coupling(0.7).rider(4, -0.1, -0.05).railcar()),
     LOCO_CD971(electric("CD971Motor", "Loco Electric CD971 Motor", Ctyrk4EntityLocoElectricCD471Tail.class)
             .item("minecartCabooseCD471Tail", "CD_971")
             .liveries("White", "Blue", "Grey")
@@ -248,7 +250,7 @@ public enum Ctyrk4EnumTrains {
             .liveries("Red", "Blue")
             .power(2654).maxSpeed(121).accel(1.4).brake(0.98)
             .fuelUse(3).heating(230)
-            .bogie(-3.6).coupling(0.7).rider(4.3, 0).railcar()),
+            .bogie(-3.6).coupling(0.7).rider(4.2, -0.1, -0.05).railcar()),
     PASSENGER_CD470(passenger("passengerCD470Coach", "Passenger CD470 Coach", Ctyrk4EntityPassengerCD470Coach.class)
             .item("minecartPassengerCD470Coach", "CD_070")
             .liveries("Red", "Blue")
@@ -265,13 +267,13 @@ public enum Ctyrk4EnumTrains {
             .item("minecartCD812", "CD_812")
             .power(329).maxSpeed(81).accel(0.8).brake(0.97)
             .fuelUse(60).heating(200).tank(6000)
-            .bogie(-2.4).coupling(1.3).rider(3.1, -0.3).railcar()),
+            .bogie(-2.4).coupling(1.3).rider(3.05, -0.1, 0).railcar()),
     LOCO_CD854(diesel("locoCD854", "CD854 Driving Motor", Ctyrk4EntityLocoDieselCD854.class)
             .item("minecartCD854", "CD_854")
             .liveries("Red", "Orange", "Orange2", "Blue")
             .power(810).maxSpeed(121).accel(0.8).brake(0.97)
             .fuelUse(60).heating(200).tank(6000)
-            .bogie(-6.2).coupling(1.3).rider(6.4, -0.1).railcar()),
+            .bogie(-6.2).coupling(1.3).rider(6.35, -0.15, -0.2).railcar()),
     LOCO_CD842(diesel("locoCD842", "CD842 Driving Motor", Ctyrk4EntityLocoDieselCD842.class)
             .item("minecartCD842", "CD_842")
             .liveries("Red")
@@ -283,7 +285,7 @@ public enum Ctyrk4EnumTrains {
             .liveries("Purple", "Green")
             .power(2719).maxSpeed(111).accel(1.4).brake(0.98)
             .fuelUse(35).heating(230)
-            .bogie(-3.6).coupling(0.95).rider(4.1, -0.1).railcar()),
+            .bogie(-3.6).coupling(0.95).rider(4.1, -0.15, 0.35).railcar()),
     PASSENGER_CD460(passenger("passengerCD460", "Passenger 060", Ctyrk4EntityPassengerCD460Coach.class)
             .item("minecartCD060", "CD_060")
             .liveries("Red", "Lime")
@@ -293,7 +295,7 @@ public enum Ctyrk4EnumTrains {
             .liveries("White", "Red")
             .power(6500).maxSpeed(81).accel(1.4).brake(0.98)
             .fuelUse(35).heating(230)
-            .bogie(-3.6).coupling(0.95).rider(4.1, -0.1).railcar()),
+            .bogie(-3.6).coupling(0.95).rider(4.1, -0.15, 0.4).railcar()),
     PASSENGER_8171M_MID(passenger("passenger8171Mid", "Passenger 8171M Mid", Ctyrk4EntityPassenger8171MMid.class)
             .item("minecart8171M_Middle", "8171M_Middle")
             .liveries("White", "Red")
@@ -307,13 +309,13 @@ public enum Ctyrk4EnumTrains {
             .liveries("Red", "Orange", "UniPetrol", "White", "Yellow", "Magenta", "Metrans", "PKPCargo", "PKPCargo_Red", "LightBlue", "Blue", "OBB", "Grey", "Cargo Modra", "Cargo Dual", "MRCE", "RunCzech", "BilyCD", "Cargo Red")
             .power(7885).maxSpeed(201).accel(0.9).brake(0.79)
             .fuelUse(10)
-            .bogie(-3.7).coupling(1.2).rider(3.9, -0.05)),
+            .bogie(-3.7).coupling(1.2).rider(3.9, -0.05, 0.25).seats(at(-0.3, -0.05, -0.25))),
     LOCO_ZSSK383(electric("ZSSK383", "ZSSK383", Ctyrk4EntityLocoElectricZSSK383.class)
             .item("minecartZSSK383", "ZSSK_383")
             .liveries("Red", "Blue", "Purple")
             .power(7885).maxSpeed(201).accel(0.9).brake(0.79)
             .fuelUse(10)
-            .bogie(-3.7).coupling(1.2).rider(3.9, -0.05)),
+            .bogie(-3.7).coupling(1.2).rider(3.9, -0.05, 0.25).seats(at(-0.25, -0.05, -0.25))),
     LOCO_CD814(diesel("locoCD814", "CD814 Driving Motor", Ctyrk4EntityLocoDieselCD814.class)
             .item("minecartCD814", "CD814")
             .liveries("Blue", "Yellow", "Pink", "Orange", "Najbrt", "PID")
@@ -325,7 +327,7 @@ public enum Ctyrk4EnumTrains {
             .liveries("Blue", "Yellow", "Pink", "Orange", "Najbrt", "PID")
             .power(329).maxSpeed(81).accel(0.8).brake(0.97)
             .fuelUse(10).heating(200).tank(6000)
-            .bogie(-2).coupling(1.3).rider(2.65, -0.3).railcar()),
+            .bogie(-2).coupling(1.3).rider(2.65, -0.1, 0).railcar()),
     PASSENGER_CD014(passenger("passengerCD014", "CD014 Trailer", Ctyrk4EntityPassengerCD014.class)
             .item("minecartCD014", "CD014")
             .liveries("Blue", "Yellow", "Pink")
@@ -335,7 +337,7 @@ public enum Ctyrk4EnumTrains {
             .liveries("Blue", "Red", "Red2", "Yellow", "ODS", "Green", "Pink", "White", "Orange", "Grey", "Magenta", "LightGrey", "LightBlue", "Lime")
             .power(210).maxSpeed(81).accel(0.8).brake(0.97)
             .fuelUse(60).heating(200).tank(6000)
-            .bogie(-2).coupling(1.3).rider(2.65, -0.3).railcar()),
+            .bogie(-2).coupling(1.3).rider(2.6, -0.3, -0.3).railcar()),
     PASSENGER_CD010(passenger("passengerCD010", "CD010 Trailer", Ctyrk4EntityPassengerCD010.class)
             .item("minecartCD010", "CD010")
             .liveries("Blue", "Red", "Yellow", "ODS", "Green", "Pink", "White", "Grey", "Orange")
@@ -345,7 +347,7 @@ public enum Ctyrk4EnumTrains {
             .liveries("Red", "Blue", "Yellow")
             .power(340).maxSpeed(61).accel(0.87).brake(0.93)
             .fuelUse(45).heating(200).tank(16000)
-            .bogie(-1.15).coupling(1.2).rider(0.15, 0)),
+            .bogie(-1.15).coupling(1.2).rider(0.15, 0, -0.4).seats(at(0.15, 0, 0.4))),
     //LOCO_CD708(diesel("CD708", "CD708", Ctyrk4EntityLocoDieselCD708.class)
     //        .item("minecartCD708", "CD_708")
     //        .liveries("Red", "RedCDC")
@@ -393,7 +395,7 @@ public enum Ctyrk4EnumTrains {
             .liveries("Red")
             .power(349).maxSpeed(81).accel(0.8).brake(0.97)
             .fuelUse(60).heating(200).tank(6000)
-            .bogie(-2).coupling(1.3).rider(2.65, -0.3).railcar()),
+            .bogie(-2).coupling(1.3).rider(2.6, -0.3, -0.3).railcar()),
     LOCO_CDBFHPVEE295(electric("CDBFHPVEE295", "CDBFHPVEE295", Ctyrk4EntityElectricCDBFHPVEE295.class)
             .item("minecartCDBFHPVEE295", "CD_Bfhpvee295")
             .liveries("Blue")
@@ -409,7 +411,9 @@ public enum Ctyrk4EnumTrains {
             .liveries("Blue", "White")
             .power(6840).maxSpeed(230).accel(0.7).brake(0.8)
             .fuelUse(60).heating(100).tank(1000)
-            .bogie(-5.1).coupling(0.85).rider(4.86, -0.24).railcar()),
+            .bogie(-5.1).coupling(0.85).rider(5.01, -0.24, 0.2).railcar().seats(at(0.05, -0.24, 0.3), at(0.05, -0.24, -0.3), at(1.05, -0.24, 0.3), at(1.05, -0.24, -0.3),
+                    at(2.05, -0.24, 0.3), at(2.05, -0.24, -0.3), at(3.05, -0.24, 0.3), at(3.05, -0.24, -0.3),
+                    at(4.05, -0.24, 0.3), at(4.05, -0.24, -0.3), at(4.85, -0.24, -0.3))),
     PASSENGER_CD680(passenger("passengerCD680Coach", "CD680 Coach", Ctyrk4EntityPassengerCD680Coach.class)
             .item("minecartCD680Coach", "CD_081")
             .liveries("Blue", "White")
@@ -422,7 +426,7 @@ public enum Ctyrk4EnumTrains {
             .item("minecartCD715", "CD_715")
             .power(1058).maxSpeed(60).accel(0.66).brake(0.96)
             .fuelUse(60).heating(170).tank(8000)
-            .bogie(-1.5).coupling(1.3).rider(0, 0.65)),
+            .bogie(-1.5).coupling(1.3).rider(0.5, 0.45, -0.4).seats(at(0.5, 0.45, 0.4))),
     FREIGHT_CDZAS30(tank("CDZAS30", "Zas 30", Ctyrk4EntityCDZAS30.class)
             .item("minecartCDZAS30", "CD_Zas30")
             .liveries("Blue", "White")
@@ -449,7 +453,7 @@ public enum Ctyrk4EnumTrains {
             .liveries("Red")
             .power(1030).maxSpeed(97).accel(0.35).brake(0.975)
             .fuelUse(80).waterUse(100).heating(200).tank(16000)
-            .bogie(-3).coupling(0.9).rider(0.5, 0.2)),
+            .bogie(-3).coupling(0.9).rider(0.5, 0.15, -0.55).seats(at(0.5, 0.15, 0.55))),
     LOCO_T4(electric("T4", "T4", Ctyrk4EntityElectricT4.class)
             .item("minecartT4", "T4")
             .liveries("Red", "Orange")
@@ -545,7 +549,7 @@ public enum Ctyrk4EnumTrains {
             .liveries("Najbrt", "Alex")
             .power(6400).maxSpeed(231).accel(0.9).brake(0.965)
             .fuelUse(6).heating(170)
-            .bogie(-5).coupling(0.7).rider(4.5, 0.1)),
+            .bogie(-5).coupling(0.7).rider(4.6, 0.1, -0.3).seats(at(0.2, 0.1, 0.3))),
     PASSENGER_CDBMPZ1(passenger("passengerCDBmpz", "Passenger CD Bmpz", Ctyrk4EntityPassengerCDBmpz.class)
             .item("passengerCDBmpz", "CD_Bmpz")
             .liveries("Najbrt")
@@ -563,7 +567,9 @@ public enum Ctyrk4EnumTrains {
             .liveries("Najbrt")
             .power(1438).maxSpeed(230).accel(0.7).brake(0.7)
             .fuelUse(60).heating(100).tank(1000)
-            .bogie(-4).coupling(0.9).rider(4.32, -0.15).railcar()),
+            .bogie(-4).coupling(0.9).rider(4.32, -0.1, 0.3).railcar().seats(at(0, -0.15, 0.3), at(0, -0.15, -0.3), at(1, -0.15, 0.3), at(1, -0.15, -0.3),
+                    at(2, -0.15, 0.3), at(2, -0.15, -0.3), at(3, -0.15, 0.3), at(3, -0.15, -0.3),
+                    at(4, -0.15, 0.3))),
     PASSENGER_OBB(passenger("passengerOBB", "Passenger OBB", Ctyrk4EntityPassengerOBB.class)
             .item("minecartOBB", "OBB")
             .liveries("Red")
@@ -573,37 +579,37 @@ public enum Ctyrk4EnumTrains {
             .liveries("Green", "E4993")
             .power(4446).maxSpeed(121).accel(0.7).brake(0.965)
             .fuelUse(10).heating(170).tank(6850)
-            .bogie(-4.25).coupling(0.475).rider(3.75, 0.3)),
+            .bogie(-4.25).coupling(0.475).rider(4, 0.25, -0.25).seats(at(0.2, 0.25, 0.25))),
     LOCO_CD162(electric("locoElectricCD162", "Loco Electric CD162", Ctyrk4EntityLocoElectricCD162.class)
             .item("minecartLocoCD162", "ZSSK_363")
             .liveries("Najbrt")
             .power(4446).maxSpeed(121).accel(0.7).brake(0.965)
             .fuelUse(10).heating(170).tank(6850)
-            .bogie(-4.25).coupling(0.475).rider(4.15, 0.1)),
+            .bogie(-4.25).coupling(0.475).rider(4.25, 0.1, -0.3).seats(at(0, 0.1, 0.3))),
     LOCO_CD162WTB(electric("locoElectricCD162WTB", "Loco Electric CD162 WTB", Ctyrk4EntityLocoElectricCD162WTB.class)
             .item("minecartLocoCD162WTB", "ZSSK_363")
             .liveries("Najbrt")
             .power(4446).maxSpeed(121).accel(0.7).brake(0.965)
             .fuelUse(10).heating(170).tank(6850)
-            .bogie(-4.25).coupling(0.475).rider(4.15, 0.1)),
+            .bogie(-4.25).coupling(0.475).rider(4.25, 0.1, -0.3).seats(at(0, 0.1, 0.3))),
     LOCO_CD362(electric("locoElectricCD362", "Loco Electric CD362", Ctyrk4EntityLocoElectricCD362.class)
             .item("minecartLocoCD362", "CD_362")
             .liveries("Najbrt")
             .power(4446).maxSpeed(141).accel(0.7).brake(0.965)
             .fuelUse(10).heating(170).tank(6850)
-            .bogie(-4.25).coupling(0.475).rider(4.15, 0.1)),
+            .bogie(-4.25).coupling(0.475).rider(4.25, 0.15, -0.35).seats(at(4.25, 0.15, 0.35), at(0, 0.15, 0.35), at(0, 0.15, -0.35))),
     LOCO_CD362WTB(electric("locoElectricCD362WTB", "Loco Electric CD362 WTB", Ctyrk4EntityLocoElectricCD362WTB.class)
             .item("minecartLocoCD362WTB", "CD_362")
             .liveries("Najbrt")
             .power(4446).maxSpeed(141).accel(0.7).brake(0.965)
             .fuelUse(10).heating(170).tank(6850)
-            .bogie(-4.25).coupling(0.475).rider(4.15, 0.1)),
+            .bogie(-4.25).coupling(0.475).rider(4.25, 0.1, -0.3).seats(at(0, 0.1, 0.3))),
     LOCO_CD263(electric("locoElectricCD263", "Loco Electric CD263", Ctyrk4EntityLocoElectricCD263.class)
             .item("minecartLocoCD263", "CD_263")
             .liveries("Red")
             .power(4446).maxSpeed(121).accel(0.7).brake(0.965)
             .fuelUse(10).heating(170).tank(6850)
-            .bogie(-4.25).coupling(0.475).rider(4.1, 0.1)),
+            .bogie(-4.25).coupling(0.475).rider(4.2, 0.1, -0.3).seats(at(0, 0.1, 0.3))),
     TANK_ERMEWA(tank("tankWagonErmewa", "Tank Ermewa", Ctyrk4EntityEntityWagonErmewa.class)
             .item("tankWagonErmewa", "Ermewa")
             .liveries("Ermewa")
@@ -617,13 +623,13 @@ public enum Ctyrk4EnumTrains {
             .liveries("LightBlue")
             .power(2102).maxSpeed(101).accel(0.7).brake(0.97)
             .fuelUse(60).waterUse(180).heating(160).tank(10000)
-            .bogie(-6.86).coupling(0.5).rider(1.5, 0.36)),
+            .bogie(-6.86).coupling(0.5).rider(1.5, 0.33, -0.38).seats(at(1.5, 0.33, 0.38))),
     LOCO_T478_1(diesel("locoDieselT478.1", "Loco Diesel T478.1", Ctyrk4EntityLocoDieselT478a1.class)
             .item("minecartT478a1", "T478a1")
             .liveries("Red")
             .power(1985).maxSpeed(101).accel(0.8).brake(0.97)
             .fuelUse(40).heating(100).tank(12000)
-            .bogie(-4.2).coupling(0.6).rider(4.1, 0.1)),
+            .bogie(-4.2).coupling(0.6).rider(4.25, 0.1, -0.35).seats(at(0, 0.1, 0.35))),
     PASSENGER_CDBALM020(passenger("passengerCDBalm020", "Passenger CD Balm020", Ctyrk4EntityPassengerCDBalm020.class)
             .item("minecartCDBalm020", "CD_Balm020")
             .liveries("Red")
@@ -637,13 +643,13 @@ public enum Ctyrk4EnumTrains {
             .liveries("Red")
             .power(810).maxSpeed(111).accel(0.8).brake(0.97)
             .fuelUse(60).heating(200).tank(6000)
-            .bogie(-6.2).coupling(1.3).rider(-0.3, -0.1).railcar()),
+            .bogie(-6.2).coupling(1.3).rider(-0.3, -0.15, 0.3).railcar()),
     LOCO_CD820(diesel("locoCD820", "CD820 Driving Motor", Ctyrk4EntityLocoDieselCD820.class)
             .item("minecartCD820", "CD_820")
             .liveries("Red")
             .power(810).maxSpeed(71).accel(0.8).brake(0.97)
             .fuelUse(60).heating(200).tank(6000)
-            .bogie(-4.7).coupling(1.3).rider(5.4, -0.1).railcar()),
+            .bogie(-4.7).coupling(1.3).rider(5.35, -0.2, -0.32).railcar()),
     PASSENGER_CDBDMPZ(passenger("passengerCDBDMPZ", "Passenger CD BDMPZ", Ctyrk4EntityPassengerCDBDMPZ.class)
             .item("minecartCDBDMPZ", "CD_Bdmpz")
             .liveries("Blue")
@@ -683,7 +689,7 @@ public enum Ctyrk4EnumTrains {
             .liveries("Red", "Red2")
             .power(300).maxSpeed(80).accel(0.7).brake(0.8)
             .fuelUse(60).heating(100).tank(1000)
-            .bogie(-2.4).coupling(0.7).rider(2.8, -0.1).railcar()),
+            .bogie(-2.4).coupling(0.7).rider(3, -0.1, 0).railcar()),
     TAIL_SPAWN_TRAM(passenger("LOCO_SPAWN_TRAM2", "LOCO_SPAWN_TRAM2", Ctyrk4EntityPassengerSpawnTram.class)
             .item("minecartSpawnTram2", "SpawnTram2")
             .liveries("Red")
@@ -693,19 +699,19 @@ public enum Ctyrk4EnumTrains {
             .liveries("Green")
             .power(1331).maxSpeed(91).accel(0.8).brake(0.97)
             .fuelUse(40).heating(100).tank(12000)
-            .bogie(-4.8).coupling(0.6).rider(1.3, 0.1)),
+            .bogie(-4.8).coupling(0.6).rider(1.45, 0.05, -0.4).seats(at(1.15, 0.05, 0.43))),
     LOCO_CD844(diesel("CD844", "CD844", Ctyrk4EntityLocoDieselCD844.class)
             .item("minecartCD844", "CD_844")
             .liveries("Najbrt_A", "Najbrt_B")
             .power(523).maxSpeed(121).accel(0.9).brake(0.79)
             .fuelUse(40).heating(100).tank(12000)
-            .bogie(-4.85).coupling(0.7).rider(4.5, -0.05).railcar()),
+            .bogie(-4.85).coupling(0.7).rider(4.55, 0.1, 0).railcar()),
     LOCO_HP(steam("LOCO_HP", "LOCO_HP", Ctyrk4EntityLocoSteamHP.class)
             .item("minecartHPLoco", "HPLoco")
             .liveries("Red")
             .power(1950).maxSpeed(161).accel(0.7).brake(0.7)
             .fuelUse(10).waterUse(10).heating(100).tank(8000)
-            .bogie(-4.1).coupling(0.4).rider(-0.6, 0.02)),
+            .bogie(-4.1).coupling(0.4).rider(-0.45, 0.07, -0.55).seats(at(-0.45, 0.07, 0.55))),
     TENDER_HP(tender("TENDER_HP", "TENDER_HP", Ctyrk4EntityTenderHP.class)
             .item("minecartHPTender", "HPTender")
             .liveries("Red")

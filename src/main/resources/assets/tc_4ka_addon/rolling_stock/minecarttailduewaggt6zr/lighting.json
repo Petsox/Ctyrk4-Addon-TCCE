@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "stock": "tc_4ka_addon:minecarttailduewaggt6zr",
+  "lighting": {
+    "defaults": {
+      "fixtures": {}
+    }
+  },
+  "skins": {
+    "tc_4ka_addon:black": {}
+  }
+}
