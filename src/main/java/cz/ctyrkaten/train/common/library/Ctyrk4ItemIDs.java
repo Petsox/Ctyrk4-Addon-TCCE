@@ -68,6 +68,7 @@ public enum Ctyrk4ItemIDs {
 	minecartCD810("ItemRollingStock", "CD810", 2),
 	minecartCD812("ItemRollingStock", "CD_812", 2),
 	minecartCD854("ItemRollingStock", "CD_854", 2),
+	minecartCD842("ItemRollingStock", "CD_842", 2),
 	minecartCDNP("ItemRollingStock", "CD_NP", 2),
 	minecartCDKNS("ItemRollingStock", "CD_KNS", 2),
 	minecartNPPLEKS("ItemRollingStock", "CD_NP", 2),

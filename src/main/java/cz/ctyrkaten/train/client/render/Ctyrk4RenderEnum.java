@@ -17,6 +17,7 @@ import train.common.api.EntityRollingStock;
 import train.common.api.TrainRenderRecord;
 import fexcraft.tmt.slim.ModelBase;
 import net.minecraft.util.ResourceLocation;
+import train.common.core.managers.TierRecipeManager;
 
 import java.util.ArrayList;
 
@@ -85,6 +86,7 @@ public enum Ctyrk4RenderEnum implements TrainRenderRecord {
 	locoCD810(Ctyrk4EntityLocoDieselCD810.class, new ModelCD810(), "cd810_", true, new float[] { -0.8F, 0.15F, 0.0F }, new float[] { 0F, 180F, 180F }, null, "", 0, null, "", null, 0, false),
 	locoCD812(Ctyrk4EntityLocoDieselCD812.class, new ModelCD812(), "CD812", false, new float[] {0.2F, 0.15F, 0.0F }, new float[] { 0F, 180F, 180F }, null, "", 0, null, "", null, 0, false),
 	locoCD854(Ctyrk4EntityLocoDieselCD854.class, new ModelCD854(), "CD854_", true, new float[] { -1.6F, 0.15F, -0.68F }, new float[] { 0F, 180F, 180F }, null, "", 0, null, "", null, 0, false),
+	locoCD842(Ctyrk4EntityLocoDieselCD842.class, new ModelCD842(), "CD842_", true, new float[] { -1.6F, 0.15F, -0.68F }, new float[] { 0F, 180F, 180F }, null, "", 0, null, "", null, 0, false),
 	locoCD954(Ctyrk4EntityLocoDieselCD954.class, new ModelCD954(), "CD954_", true, new float[] { -1F, 0.15F, -0.68F }, new float[] { 0F, 180F, 180F }, null, "", 0, null, "", null, 0, false),
 	locoCDEMU460(Ctyrk4EntityLocoElectricCD460.class, new ModelCD460_Loco(), "CD_460_", true, new float[] { -1.9F, 0.1F, 0.0F },   new float[] { 0F, 180F, 180F }, null, "", 0, null, "", null, 0, false),
 	passengerCDEMU460(Ctyrk4EntityPassengerCD460Coach.class, new ModelCD460_Coach(), "CD_460_", true, new float[] { -0.0F, 0.1F, 0.0F },   new float[] { 0F, 180F, 180F }, null, "", 0, null, "", null, 0, false),
@@ -235,7 +237,8 @@ public enum Ctyrk4RenderEnum implements TrainRenderRecord {
 	locoCD163(Ctyrk4EntityLocoElectricCD163.class, new ModelLocoCD151(), "CD163_", true, new float[]{-2.125F,0.18F,0}, new float[] { 0F, 180F, 180F }, new float[]{0.9f,1f,0.9f}, "",0,null, "", null, 0, false),
 	locoCD162(Ctyrk4EntityLocoElectricCD162.class, new ModelCD362(), "CD162_", true, new float[]{-2.125F,0.18F,0}, new float[] { 0F, 180F, 180F }, new float[]{0.9f,1f,0.9f}, "",0,null, "", null, 0, false),
 	locoCD162WTB(Ctyrk4EntityLocoElectricCD162WTB.class, new ModelCD362WTB(), "CD162WTB_", true, new float[]{-2.125F,0.18F,0}, new float[] { 0F, 180F, 180F }, new float[]{0.9f,1f,0.9f}, "",0,null, "", null, 0, false),
-	locoCD263(Ctyrk4EntityLocoElectricCD263.class, new ModelLocoCD151(), "CD263_", true, new float[]{-2.125F,0.18F,0}, new float[] { 0F, 180F, 180F }, new float[]{0.9f,1f,0.9f}, "",0,null, "", null, 0, false),
+	locoCD263(Ctyrk4EntityLocoElectricCD263.class, new ModelCD362(), "CD263_", true, new float[]{-2.125F,0.18F,0}, new float[] { 0F, 180F, 180F }, new float[]{0.9f,1f,0.9f}, "",0,null, "", null, 0, false),
+	locoCD230(Ctyrk4EntityLocoElectricCD230.class, new ModelCD230(), "CD230_", true, new float[]{-2.625F,0,0.6F}, new float[] { 0F, 180F, 180F }, new float[]{0.9f,1f,0.9f}, "",0,null, "", null, 0, false),
 	tankWagonErmewa(Ctyrk4EntityEntityWagonErmewa.class, new train.client.render.models.ModelTankWagonThreeDome(), "Tank_", true, new float[]{0.0F, 0.17F, 0.0F}, new float[]{0F, 180F, 180F}, null, "", 0, null, "", null, 0, false),
 	passengerZSSKB(Ctyrk4EntityPassengerZSSKB.class, new ModelCDB249(), "ZSSK_B_", true, new float[] { 1.55F, 0.15F, -0.6F }, new float[] { 0F, 180F, 180F }, new float[]{0.9f,1f,0.9f}, "", 0, null, "", null, 0, false),
 	locoSteamCSD477(Ctyrk4EntityLocoSteamCSD477.class, new ModelCSD477(), "CSD477_", true,

@@ -30,7 +30,7 @@ public class Ctyrk4EntityLocoElectricCD230 extends ElectricTrain {
 
 	@Override
 	public void updateRiderPosition() {
-		TraincraftUtil.updateRider(this,  4, 0.2);
+		TraincraftUtil.updateRider(this,  4.75, 0.1);
 	}
 
 	@Override
