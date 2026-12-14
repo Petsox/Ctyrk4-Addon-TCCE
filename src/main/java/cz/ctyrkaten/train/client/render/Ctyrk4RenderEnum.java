@@ -41,7 +41,7 @@ public enum Ctyrk4RenderEnum {
             .smoke("smoke", 1)),
     LOCO_ZSSK350(model(new ModelZSSK350(), "ZSSK350_*").offset(-2, 0.18, 0).rotate(0, 180, 180).scale(0.9, 1, 0.9)),
     LOCO_ZSSK361(model(new ModelZSSK362(), "ZSSK361_*").offset(-2.125, 0.18, 0).rotate(0, 180, 180).scale(0.9, 1, 0.9)),
-    LOCO_ZSSK362(model(new ModelCD362(), "ZSSK362_*").offset(-2.125, 0.18, 0).rotate(0, 180, 180).scale(0.9, 1, 0.9)),
+    LOCO_ZSSK362(model(new ModelCD363(), "ZSSK362_*").offset(-2.125, 0.18, 0).rotate(0, 180, 180).scale(0.9, 1, 0.9)),
     LOCO_ZSSK363(model(new ModelZSSK363(), "ZSSK363_*").offset(-2.125, 0.18, 0).rotate(0, 180, 180).scale(0.9, 1, 0.9)),
     LOCO_CD363(model(new ModelCD363(), "CD363_*").offset(-2.125, 0.18, 0).rotate(0, 180, 180).scale(0.9, 1, 0.9)),
     LOCO_CD230(model(new ModelCD230(), "CD230_*").offset(-2.625, 0, 0.6).rotate(0, 180, 180).scale(0.9, 1, 0.9)),
@@ -145,7 +145,7 @@ public enum Ctyrk4RenderEnum {
     LOCO_CD162WTB(model(new ModelCD362WTB(), "CD162WTB_*").offset(-2.125, 0.18, 0).rotate(0, 180, 180).scale(0.9, 1, 0.9)),
     LOCO_CD362(model(new ModelCD362(), "CD362_*").offset(-2.125, 0.18, 0).rotate(0, 180, 180).scale(0.9, 1, 0.9)),
     LOCO_CD362WTB(model(new ModelCD362WTB(), "CD362WTB_*").offset(-2.125, 0.18, 0).rotate(0, 180, 180).scale(0.9, 1, 0.9)),
-    LOCO_CD263(model(new ModelCD362(), "CD263_*").offset(-2.125, 0.18, 0).rotate(0, 180, 180).scale(0.9, 1, 0.9)),
+    LOCO_CD263(model(new ModelCD363(), "CD263_*").offset(-2.125, 0.18, 0).rotate(0, 180, 180).scale(0.9, 1, 0.9)),
     TANK_ERMEWA(model(new train.client.render.models.ModelTankWagonThreeDome(), "Tank_*").offset(0, 0.17, 0).rotate(0, 180, 180)),
     PASSENGER_ZSSKB(model(new ModelCDB249(), "ZSSK_B_*").offset(1.55, 0.15, -0.6).rotate(0, 180, 180).scale(0.9, 1, 0.9)),
     LOCO_CSD477(model(new ModelCSD477(), "CSD477_*").offset(-6.7, 1.25, 0.63).rotate(0, 180, 180).scale(1.2, 1.125, 0.92)
