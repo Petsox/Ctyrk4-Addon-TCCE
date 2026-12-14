@@ -3,7 +3,7 @@ package cz.ctyrkaten.train.dev.client;
 import cz.ctyrkaten.train.client.render.Ctyrk4RenderEnum;
 import cz.ctyrkaten.train.client.render.RenderParam;
 import cz.ctyrkaten.train.client.render.RenderSpec;
-import cz.ctyrkaten.train.common.Ctyrk4_Addon_TCCE;
+import cz.ctyrkaten.train.common.Ctyrk4_Addon_FoxTC;
 import cz.ctyrkaten.train.common.entity.SeatedTrain;
 import cz.ctyrkaten.train.common.library.Ctyrk4EnumTrains;
 import cz.ctyrkaten.train.common.spec.TrainParam;
@@ -85,7 +85,7 @@ public class GuiTrainTuner extends GuiScreen {
         this.entity = entity;
         trainSpec = train.getSpec();
         renderSpec = Ctyrk4RenderEnum.valueOf(train.name()).getSpec();
-        seatRows = new SeatRows(train);
+        seatRows = new SeatRows(train, entity instanceof Locomotive);
         rows = createRows();
     }
 
@@ -173,7 +173,7 @@ public class GuiTrainTuner extends GuiScreen {
             SourceWriter.save(Ctyrk4RenderEnum.class, train.name(), renderSpec);
             status = "Saved to source";
         } catch (IOException e) {
-            Ctyrk4_Addon_TCCE.log.error("Could not save constants of " + train, e);
+            Ctyrk4_Addon_FoxTC.log.error("Could not save constants of " + train, e);
             status = e.getMessage();
         }
     }

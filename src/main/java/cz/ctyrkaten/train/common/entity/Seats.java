@@ -34,7 +34,8 @@ final class Seats {
     }
 
     private static double[] riderPosition(TrainSpec spec) {
-        return TrainSpec.at(spec.get(TrainParam.RIDER_FORWARD), spec.get(TrainParam.RIDER_UP), 0);
+        return TrainSpec.at(spec.get(TrainParam.RIDER_FORWARD), spec.get(TrainParam.RIDER_UP),
+                spec.get(TrainParam.RIDER_LEFT));
     }
 
     /** FoxTC measures from the second bogie, the constants of this pack from the entity itself. */

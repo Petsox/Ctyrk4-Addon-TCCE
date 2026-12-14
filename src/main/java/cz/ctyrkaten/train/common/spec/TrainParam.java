@@ -15,7 +15,8 @@ public enum TrainParam implements Param {
     BOGIE("bogie", "bogie", 0.05, false, false),
     COUPLING("coupling", "coupling", 0.05, false, false),
     RIDER_FORWARD("rider forward", "rider", 0.05, false, false),
-    RIDER_UP("rider up", "rider", 0.05, false, false);
+    RIDER_UP("rider up", "rider", 0.05, false, false),
+    RIDER_LEFT("rider left", "rider", 0.05, false, false);
 
     private final String label;
     private final String call;

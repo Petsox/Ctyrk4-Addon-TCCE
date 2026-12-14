@@ -9,7 +9,7 @@ import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
 import cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import cpw.mods.fml.relauncher.Side;
-import cz.ctyrkaten.train.common.Ctyrk4_Addon_TCCE;
+import cz.ctyrkaten.train.common.Ctyrk4_Addon_FoxTC;
 import net.minecraft.launchwrapper.Launch;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.World;
@@ -56,7 +56,7 @@ public final class DevTools {
             if (context.side == Side.SERVER) {
                 QUEUE.add(message);
             } else {
-                Ctyrk4_Addon_TCCE.proxy.enqueueChange(message);
+                Ctyrk4_Addon_FoxTC.proxy.enqueueChange(message);
             }
             return null;
         }

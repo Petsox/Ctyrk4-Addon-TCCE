@@ -56,7 +56,7 @@ changes the constants of that train right away:
 * *Train* - speed, mass, bogie, coupling distance, rider position, ...
 * *Render* - offset, rotation and scale of the model
 * *Particles* - type and amount of smoke and cylinder steam, and the points they come from
-* *Seats* - passenger seats, marked by particles in the world. Wagons and railcars have automatic rows of seats until you
+* *Seats* - the driver's and passenger seats, marked by particles in the world. Wagons and railcars have automatic rows of seats until you
   change something here.
 
 Use the - and + buttons or the mouse wheel (shift is ten times faster, ctrl ten times finer), or click a value and type it.
@@ -68,4 +68,4 @@ License
 
 Code is available under MIT license and is partially derived from Traincraft CE mod API code.
 
-For license of models, see [Models.md](https://github.com/Petsox/Ctyrk4-Addon-TCCE/blob/master/Models.md)
+For license of models, see [Models.md](https://github.com/Petsox/Ctyrk4-Addon-TCCE/blob/foxtc/Models.md)

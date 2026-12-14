@@ -181,6 +181,11 @@ public final class TrainSpec extends ParamSet<TrainParam> {
         return new double[]{forward, up, left};
     }
 
+    /** For a driver who does not sit in the middle of the cab. */
+    public TrainSpec rider(double forward, double up, double left) {
+        return rider(forward, up).with(RIDER_LEFT, left);
+    }
+
     private TrainSpec with(TrainParam param, double value) {
         define(param, value);
         return this;
