@@ -18,6 +18,10 @@ public class Ctyrk4CreativeTabTraincraftTrains extends CreativeTabs {
 
     @Override
     public Item getTabIconItem() {
-        return Ctyrk4EnumTrains.PROPAGANDA_CZECH.getSpec().getItem();
+        for (Ctyrk4EnumTrains train : Ctyrk4EnumTrains.values()) {
+            if (train.name().equals("PROPAGANDA_CZECH")) return train.getSpec().getItem();
+        }
+        // builds with a single train do not have it
+        return Ctyrk4EnumTrains.values()[0].getSpec().getItem();
     }
 }

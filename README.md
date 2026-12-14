@@ -54,6 +54,20 @@ Use the - and + buttons or the mouse wheel (shift is ten times faster, ctrl ten 
 Right click puts back the value from source. *Save* writes the changes into `Ctyrk4EnumTrains.java` and
 `Ctyrk4RenderEnum.java`. None of this exists outside of a development environment.
 
+Building a single train
+-----------------------
+
+To send someone a small jar with just the train they are making a skin for:
+
+./gradlew build -Ptrain=LOCO_CD843
+
+The jar ends up in `build/libs` with the train in its name. It has the model and textures of that train and nothing of the
+others. Several trains are separated by commas, in PowerShell the whole thing needs quotes:
+`"-Ptrain=LOCO_CD471,PASSENGER_CD471"`. Part of a name is enough when it fits only one train, `./gradlew listTrains`
+prints all of them. `runClient` takes `-Ptrain` as well and starts faster with it.
+
+The small jar replaces the full addon, the two cannot be installed together.
+
 License
 -------
 
