@@ -274,12 +274,12 @@ public enum Ctyrk4EnumTrains {
             .power(810).maxSpeed(121).accel(0.8).brake(0.97)
             .fuelUse(60).heating(200).tank(6000)
             .bogie(-6.2).coupling(1.3).rider(6.35, -0.15, -0.2).railcar()),
-    LOCO_CD842(diesel("locoCD842", "CD842 Driving Motor", Ctyrk4EntityLocoDieselCD842.class)
-            .item("minecartCD842", "CD_842")
-            .liveries("Red")
-            .power(810).maxSpeed(121).accel(0.8).brake(0.97)
-            .fuelUse(60).heating(200).tank(6000)
-            .bogie(-6.2).coupling(1.3).rider(6.4, -0.1).railcar()),
+    //LOCO_CD842(diesel("locoCD842", "CD842 Driving Motor", Ctyrk4EntityLocoDieselCD842.class)
+    //        .item("minecartCD842", "CD_842")
+    //        .liveries("Red")
+    //        .power(810).maxSpeed(121).accel(0.8).brake(0.97)
+    //        .fuelUse(60).heating(200).tank(6000)
+    //        .bogie(-6.2).coupling(1.3).rider(6.4, -0.1).railcar()),
     LOCO_CD460(electric("locoCD460", "Loco 460", Ctyrk4EntityLocoElectricCD460.class)
             .item("minecartCD460", "CD_460")
             .liveries("Purple", "Green")
