@@ -70,7 +70,7 @@ public enum Ctyrk4RenderEnum {
     PASSENGER_CD451(model(new ModelCD451Coach(), "CD451Coach").offset(-0.4, 0.1, 0.02).rotate(0, 180, 180)),
     LOCO_CD812(model(new ModelCD812(), "CD812").offset(0.2, 0.15, 0).rotate(0, 180, 180)),
     LOCO_CD854(model(new ModelCD854(), "CD854_*").offset(-1.6, 0.15, -0.68).rotate(0, 180, 180)),
-    LOCO_CD842(model(new ModelCD842(), "CD842_*").offset(-1.6, 0.15, -0.68).rotate(0, 180, 180)),
+    //LOCO_CD842(model(new ModelCD842(), "CD842_*").offset(-1.6, 0.15, -0.68).rotate(0, 180, 180)),
     LOCO_CD460(model(new ModelCD460_Loco(), "CD_460_*").offset(-1.9, 0.1, 0).rotate(0, 180, 180)),
     PASSENGER_CD460(model(new ModelCD460_Coach(), "CD_460_*").offset(0, 0.1, 0).rotate(0, 180, 180)),
     LOCO_8171M(model(new Model8171MLoco(), "8171M_*").offset(-1.9, 0.1, 0).rotate(0, 180, 180)),
