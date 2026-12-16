@@ -7,10 +7,12 @@ import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cz.ctyrkaten.train.common.core.CommonProxy;
 import cz.ctyrkaten.train.common.core.Ctyrk4CreativeTabTraincraftTrains;
+import cz.ctyrkaten.train.common.entity.BoardingDiagnostics;
 import cz.ctyrkaten.train.common.library.Ctyrk4AddonInfo;
 import cz.ctyrkaten.train.common.library.Ctyrk4Registry;
 import cz.ctyrkaten.train.dev.DevTools;
 import net.minecraft.creativetab.CreativeTabs;
+import net.minecraftforge.common.config.Configuration;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -29,6 +31,13 @@ public class Ctyrk4_Addon_FoxTC {
 
     @EventHandler
     public void preInit(FMLPreInitializationEvent event) {
+        Configuration config = new Configuration(event.getSuggestedConfigurationFile());
+        BoardingDiagnostics.enabled = config.getBoolean("seatDiagnostics", "debug", false,
+                "Write to the server log why players did or did not get a seat in this addon's trains.");
+        if (config.hasChanged()) {
+            config.save();
+        }
+
         tcAddonTab = new Ctyrk4CreativeTabTraincraftTrains("Ctyrk4 Addon for FoxTC");
 
         Ctyrk4Registry.registerTrains();

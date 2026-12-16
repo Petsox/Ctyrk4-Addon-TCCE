@@ -4,6 +4,7 @@ import cz.ctyrkaten.train.common.library.Ctyrk4EnumTrains;
 import cz.ctyrkaten.train.common.library.Liveries;
 import cz.ctyrkaten.train.common.spec.TrainParam;
 import net.minecraft.entity.item.EntityMinecart;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
 import train.common.api.AbstractPassengerCar;
 import train.common.seats.SeatDefinition;
@@ -13,6 +14,11 @@ public abstract class Ctyrk4PassengerCar extends AbstractPassengerCar implements
     protected Ctyrk4PassengerCar(World world) {
         super(world);
         Liveries.describe(this);
+    }
+
+    @Override
+    public boolean interactFirst(EntityPlayer player) {
+        return BoardingDiagnostics.interact(this, player, () -> super.interactFirst(player));
     }
 
     @Override
